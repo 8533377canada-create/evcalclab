@@ -1,0 +1,205 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/road-trip-cost-calculator/';
+const title = 'EV Road Trip Cost Calculator';
+const description = 'Calculate the total cost of an EV road trip — combining home charging and public DC fast charging — and compare to driving a gas car.';
+
+const tripPresets = [
+  { label: 'Day trip (150 mi)', miles: 150 },
+  { label: 'Weekend (400 mi)', miles: 400 },
+  { label: 'Cross-state (800 mi)', miles: 800 },
+  { label: 'Coast-to-coast (2,800 mi)', miles: 2800 },
+];
+
+const faqs = [
+  {
+    question: 'How much more does it cost to road trip in an EV vs charging at home?',
+    answer: 'DC fast charging at public stations costs $0.40–$0.55/kWh — about 3x the home rate of $0.10–$0.20/kWh. A 400-mile road trip charged entirely on DC fast costs about $51, vs $19 at home. The longer your trip, the more you depend on fast charging and the higher the average cost per mile.',
+  },
+  {
+    question: 'Is an EV road trip still cheaper than gas?',
+    answer: 'Almost always yes, even relying heavily on DC fast charging. A 400-mile trip in an EV charging 60% home / 40% DC fast costs about $30. The same trip in a 25 MPG gas car at $3.45/gal costs $55. The EV saves $25 per 400 miles — though gas cars don\'t need charging stops, which has real time value on a long trip.',
+  },
+  {
+    question: 'Which charging network is cheapest for road trips?',
+    answer: 'For Tesla owners, the Supercharger network is consistently the cheapest at $0.32/kWh member rate ($0.43 non-member with adapter). Among non-Tesla networks: EVgo and Electrify America at $0.36/kWh with subscription, $0.48 without. ChargePoint and Blink prices vary by host station — anywhere from $0.30 to $0.69/kWh.',
+  },
+  {
+    question: 'Should I plan around free chargers on road trips?',
+    answer: 'Probably not. Free Level 2 chargers at hotels, restaurants, and shopping centers add 5–25 miles per hour. For a typical road trip with 2–4 hour driving segments, you\'d save $3–5 per stop but burn 1–4 hours of waiting. DC fast charging at $0.45/kWh adds 150–200 miles in 20–30 minutes and is almost always the better trade.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        Plan the energy cost of any EV road trip — home charging plus public
+        DC fast charging — and see exactly how it compares to driving the
+        same route in a gas car.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="presets">
+        <span class="presets-label">Trip length:</span>
+        {tripPresets.map((p) => (
+          <button class="chip" type="button" data-preset data-miles={p.miles}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="distance">Trip distance (miles)</label>
+          <input class="calc-input" type="number" id="distance" min="50" max="10000" step="10" value="400" />
+        </div>
+        <div>
+          <label class="calc-label" for="efficiency">EV efficiency (mi/kWh)</label>
+          <input class="calc-input" type="number" id="efficiency" min="1" max="6" step="0.1" value="3.5" />
+        </div>
+        <div>
+          <label class="calc-label" for="home-rate">Home electricity rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="home-rate" min="0.01" max="1" step="0.01" value="0.16" />
+        </div>
+        <div>
+          <label class="calc-label" for="dc-rate">DC fast charging rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="dc-rate" min="0.01" max="1" step="0.01" value="0.43" />
+        </div>
+        <div>
+          <label class="calc-label" for="mpg">Comparison gas car MPG</label>
+          <input class="calc-input" type="number" id="mpg" min="10" max="60" step="0.5" value="25" />
+        </div>
+        <div>
+          <label class="calc-label" for="gas">Gas price ($/gallon)</label>
+          <input class="calc-input" type="number" id="gas" min="1" max="10" step="0.05" value="3.45" />
+        </div>
+        <div style="grid-column: span 2;">
+          <label class="calc-label" for="home-pct">% charged at home: <strong id="home-pct-val">60%</strong></label>
+          <input class="calc-input" type="range" id="home-pct" min="0" max="100" step="5" value="60" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">EV trip cost</p>
+            <p class="calc-result-headline" id="r-ev-total">$0</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Total energy needed:</span> <strong id="r-kwh">0 kWh</strong></p>
+            <p><span>Home charging cost:</span> <strong id="r-home">$0</strong></p>
+            <p><span>DC fast charging cost:</span> <strong id="r-dc">$0</strong></p>
+            <p><span>Gas car cost (comparison):</span> <strong id="r-gas">$0</strong></p>
+            <p><span>You save:</span> <strong id="r-savings">$0</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="trip-after-result" />
+
+    <section class="prose">
+      <h2>How road trip cost is calculated</h2>
+      <p>
+        Total energy is trip miles divided by EV efficiency. The cost is a
+        weighted average of home and DC fast rates based on where you charge:
+      </p>
+      <p>
+        <code>total kWh = miles / efficiency</code><br>
+        <code>weighted rate = (home% × home rate) + ((1 − home%) × DC rate)</code><br>
+        <code>EV cost = total kWh × weighted rate</code>
+      </p>
+      <p>
+        Example: 400 miles, 3.5 mi/kWh = 114 kWh. At 60% home ($0.16) and
+        40% DC ($0.43), weighted rate is $0.27/kWh → <strong>$31 trip
+        cost</strong>, vs $55 for a 25 MPG gas car at $3.45/gal.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const distance = $('distance');
+  const efficiency = $('efficiency');
+  const homeRate = $('home-rate');
+  const dcRate = $('dc-rate');
+  const mpg = $('mpg');
+  const gas = $('gas');
+  const homePct = $('home-pct');
+  const pctVal = document.getElementById('home-pct-val')!;
+
+  const fmt = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  function recalc() {
+    const d = parseFloat(distance.value) || 0;
+    const e = parseFloat(efficiency.value) || 3.5;
+    const hr = parseFloat(homeRate.value) || 0.16;
+    const dr = parseFloat(dcRate.value) || 0.43;
+    const mg = parseFloat(mpg.value) || 25;
+    const g = parseFloat(gas.value) || 3.45;
+    const hp = (parseFloat(homePct.value) || 60) / 100;
+
+    pctVal.textContent = (hp * 100).toFixed(0) + '%';
+
+    const kWh = d / e;
+    const homeKwh = kWh * hp;
+    const dcKwh = kWh * (1 - hp);
+    const homeCost = homeKwh * hr;
+    const dcCost = dcKwh * dr;
+    const evTotal = homeCost + dcCost;
+    const gasCost = (d / mg) * g;
+    const savings = gasCost - evTotal;
+
+    document.getElementById('r-ev-total')!.textContent = fmt(evTotal);
+    document.getElementById('r-kwh')!.textContent = kWh.toFixed(0) + ' kWh';
+    document.getElementById('r-home')!.textContent = fmt(homeCost);
+    document.getElementById('r-dc')!.textContent = fmt(dcCost);
+    document.getElementById('r-gas')!.textContent = fmt(gasCost);
+    document.getElementById('r-savings')!.textContent =
+      (savings >= 0 ? '+' : '') + fmt(Math.abs(savings));
+  }
+
+  [distance, efficiency, homeRate, dcRate, mpg, gas, homePct].forEach((el) =>
+    el.addEventListener('input', recalc)
+  );
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = parseFloat(btn.dataset.miles || '0');
+      if (m > 0) { distance.value = String(m); recalc(); }
+    });
+  });
+  recalc();
+</script>

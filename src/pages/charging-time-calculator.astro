@@ -1,0 +1,181 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/charging-time-calculator/';
+const title = 'EV Charging Time Calculator';
+const description = 'How long does it take to charge an EV? Calculate charging time for Level 1, Level 2, and DC Fast charging by battery size and charger speed.';
+
+const chargerPresets = [
+  { label: 'Level 1 (1.4 kW)', kw: 1.4 },
+  { label: 'Level 2 home (7.2 kW)', kw: 7.2 },
+  { label: 'Level 2 fast (11.5 kW)', kw: 11.5 },
+  { label: 'DC Fast (50 kW)', kw: 50 },
+  { label: 'Supercharger V2 (150 kW)', kw: 150 },
+  { label: 'Supercharger V3 (250 kW)', kw: 250 },
+];
+
+const faqs = [
+  {
+    question: 'How long does it take to fully charge an EV?',
+    answer: 'On a Level 2 home charger (7.2 kW), a typical 75 kWh EV charges from 0 to 100% in about 11.5 hours. At a DC fast charger (150 kW), the same charge takes around 35 minutes — but only up to 80%, since fast charging slows significantly above 80% to protect the battery.',
+  },
+  {
+    question: 'Why does fast charging slow down above 80%?',
+    answer: 'Above 80% state of charge, the battery management system tapers the charging rate to protect lithium-ion cells from heat damage and dendrite formation. A 250 kW charger might be delivering only 60–80 kW by 90%. For road trips, charging to 80% and moving on is usually faster than waiting for a full charge.',
+  },
+  {
+    question: 'Is the calculator accurate for real-world charging?',
+    answer: 'The calculator assumes a constant charging rate, which is accurate for Level 1 and Level 2 charging (rates are stable). For DC fast charging, real times are typically 10–30% longer than calculated because the charging curve tapers — particularly above 50% state of charge. Add 15% buffer for fast-charge estimates.',
+  },
+  {
+    question: 'What about cold weather charging times?',
+    answer: 'Cold batteries charge more slowly. Below 32°F, expect 20–40% slower charging on DC fast chargers because battery preconditioning takes time. Most modern EVs (Tesla, Rivian, Ford) precondition the battery automatically when you navigate to a fast charger.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        How long will it take to charge your EV? Enter your battery size and
+        charger speed to get the answer — for any charger level from a
+        standard 120V outlet to a 250 kW Supercharger.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="presets">
+        <span class="presets-label">Charger type:</span>
+        {chargerPresets.map((p) => (
+          <button class="chip" type="button" data-preset data-kw={p.kw}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="battery">Battery size (kWh)</label>
+          <input class="calc-input" type="number" id="battery" min="10" max="300" step="0.5" value="75" />
+        </div>
+        <div>
+          <label class="calc-label" for="kw">Charger speed (kW)</label>
+          <input class="calc-input" type="number" id="kw" min="1" max="350" step="0.1" value="7.2" />
+        </div>
+        <div>
+          <label class="calc-label" for="current">Current charge (%)</label>
+          <input class="calc-input" type="number" id="current" min="0" max="100" value="20" />
+        </div>
+        <div>
+          <label class="calc-label" for="target">Target charge (%)</label>
+          <input class="calc-input" type="number" id="target" min="0" max="100" value="80" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">Time to charge</p>
+            <p class="calc-result-headline" id="r-time">0h 0m</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Energy needed:</span> <strong id="r-kwh">0 kWh</strong></p>
+            <p><span>Effective charge rate:</span> <strong id="r-rate">0 kW</strong></p>
+            <p><span>0–100% time:</span> <strong id="r-full">0h 0m</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="time-after-result" />
+
+    <section class="prose">
+      <h2>How charging time is calculated</h2>
+      <p>
+        The formula divides the energy you need by how fast the charger
+        delivers it, with a small adjustment for charging losses:
+      </p>
+      <p>
+        <code>kWh needed = (target % − current %) / 100 × battery size</code><br>
+        <code>Hours = kWh needed / charger kW / 0.9</code>
+      </p>
+      <p>
+        Example: charging a 75 kWh battery from 20% to 80% (45 kWh) on a 7.2
+        kW Level 2 home charger takes <strong>7.0 hours</strong>. The same
+        charge on a 150 kW Supercharger takes about <strong>20
+        minutes</strong> — though real-world times above 50% will be longer
+        because the charging curve tapers.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const battery = $('battery');
+  const kw = $('kw');
+  const current = $('current');
+  const target = $('target');
+
+  function fmtTime(hours: number): string {
+    const h = Math.floor(hours);
+    const m = Math.round((hours - h) * 60);
+    if (h === 0) return `${m}m`;
+    if (m === 0) return `${h}h`;
+    return `${h}h ${m}m`;
+  }
+
+  function recalc() {
+    const b = parseFloat(battery.value) || 0;
+    const k = parseFloat(kw.value) || 0;
+    const c = parseFloat(current.value) || 0;
+    const t = parseFloat(target.value) || 0;
+
+    const pct = Math.max(0, (t - c) / 100);
+    const kWh = pct * b;
+    const hours = k > 0 ? kWh / k / 0.9 : 0;
+    const fullHours = k > 0 ? b / k / 0.9 : 0;
+
+    document.getElementById('r-time')!.textContent = fmtTime(hours);
+    document.getElementById('r-kwh')!.textContent = kWh.toFixed(1) + ' kWh';
+    document.getElementById('r-rate')!.textContent = (k * 0.9).toFixed(1) + ' kW';
+    document.getElementById('r-full')!.textContent = fmtTime(fullHours);
+  }
+
+  [battery, kw, current, target].forEach((el) => el.addEventListener('input', recalc));
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = parseFloat(btn.dataset.kw || '0');
+      if (k > 0) { kw.value = String(k); recalc(); }
+    });
+  });
+  recalc();
+</script>

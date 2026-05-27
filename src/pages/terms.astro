@@ -1,0 +1,88 @@
+---
+import Base from '@layouts/Base.astro';
+import { breadcrumbSchema } from '@lib/seo';
+
+const path = '/terms/';
+const title = 'Terms of Use — EV Calc Lab';
+const description = 'Terms of use for EV Calc Lab calculators and content. Calculations are estimates and do not constitute financial or vehicle purchase advice.';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Terms', url: path },
+  ]),
+];
+
+const lastUpdated = '2026-05-25';
+---
+
+<Base title={title} description={description} path={path} schema={schemas} noAds={true}>
+  <article class="page">
+    <header class="page-head">
+      <h1>Terms of Use</h1>
+      <p class="meta">Last updated: {lastUpdated}</p>
+    </header>
+
+    <section class="prose">
+      <h2>Estimates only</h2>
+      <p>
+        All calculators and content on EV Calc Lab provide estimates for
+        informational and educational purposes only. We make no warranty
+        that any specific calculation matches your actual cost. Verify
+        vehicle specifications with the manufacturer and electricity rates
+        with your local utility before making purchase or financing
+        decisions.
+      </p>
+
+      <h2>Not financial advice</h2>
+      <p>
+        Calculators that touch financing — lease vs buy, total cost of
+        ownership, loan amortization — produce illustrative numbers based
+        on the inputs you provide. They are not a substitute for advice
+        from a licensed financial advisor, accountant, or tax professional.
+        Federal and state EV incentive eligibility changes annually;
+        confirm current rules at fueleconomy.gov and your state's
+        Department of Transportation.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>
+        You may use EV Calc Lab calculators freely for personal,
+        non-commercial purposes. Republishing calculator output in
+        commercial materials (lead-generation sites, dealer marketing,
+        etc.) requires written permission. Automated scraping of the site
+        beyond reasonable read access is not permitted.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        EV Calc Lab is provided "as is" without warranty of any kind.
+        We are not liable for any direct, indirect, incidental, or
+        consequential losses arising from your use of this site or
+        reliance on its content.
+      </p>
+
+      <h2>Changes</h2>
+      <p>
+        We may update these terms as the site evolves. Material changes
+        will be flagged with an updated "last updated" date at the top
+        of this page.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms:
+        <a href="mailto:hello@evcalclab.com">hello@evcalclab.com</a>.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .page-head h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.5rem; line-height: 1.1; }
+  .meta { margin: 0; font-size: 0.85rem; color: var(--color-muted); }
+  .prose p { margin: 0 0 1rem; line-height: 1.65; color: var(--color-ink); }
+  .prose h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin: 2rem 0 0.5rem; }
+</style>

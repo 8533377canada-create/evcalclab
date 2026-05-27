@@ -1,0 +1,138 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { evModels, slugifyModel, formatMoney } from '@lib/data';
+import { canonical, breadcrumbSchema } from '@lib/seo';
+
+const path = '/cars/';
+const title = 'All Electric Vehicles — Charging Cost & Specs';
+const description = `Charging cost, range, and ownership numbers for ${evModels.length} popular electric vehicles. Browse by make: Tesla, Ford, Chevrolet, Hyundai, Kia, Rivian, and more.`;
+
+// Group by make
+const byMake = evModels.reduce((acc, m) => {
+  (acc[m.make] = acc[m.make] || []).push(m);
+  return acc;
+}, {} as Record<string, typeof evModels>);
+
+// Sort makes alphabetically, models within each by model name then year (newest first)
+const makes = Object.keys(byMake).sort();
+makes.forEach((make) => {
+  byMake[make].sort((a, b) => {
+    if (a.model !== b.model) return a.model.localeCompare(b.model);
+    return b.year - a.year;
+  });
+});
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Electric Vehicles', url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Directory</p>
+      <h1>All Electric Vehicles ({evModels.length} models)</h1>
+      <p class="lede">
+        Charging cost, range, and 5-year ownership numbers for {evModels.length}
+        EVs across {makes.length} manufacturers. Click any model for its detail page.
+      </p>
+    </header>
+
+    <input
+      type="search"
+      id="search"
+      placeholder={`Search ${evModels.length} EVs...`}
+      class="search"
+      aria-label="Search EVs"
+    />
+
+    <nav class="jump">
+      {makes.map((m) => (
+        <a href={`#make-${m.toLowerCase()}`}>{m}</a>
+      ))}
+    </nav>
+
+    {makes.map((make, mi) => (
+      <>
+        <section class="make-section" id={`make-${make.toLowerCase()}`}>
+          <h2>{make}</h2>
+          <div class="grid">
+            {byMake[make].map((m) => (
+              <a
+                href={`/cars/${slugifyModel(m)}/`}
+                class="card"
+                data-search={`${m.make} ${m.model} ${m.trim} ${m.year}`.toLowerCase()}
+              >
+                <p class="year">{m.year}</p>
+                <p class="model">{m.model}</p>
+                <p class="trim">{m.trim}</p>
+                <p class="meta">
+                  {m.battery_kwh} kWh • {m.epa_range_mi} mi • {formatMoney(m.msrp_base, 0)}
+                </p>
+              </a>
+            ))}
+          </div>
+        </section>
+        {mi === 2 && <AdSlot slotId="cars-list-mid" />}
+      </>
+    ))}
+  </article>
+</Base>
+
+<script>
+  const search = document.getElementById('search') as HTMLInputElement;
+  const cards = document.querySelectorAll<HTMLElement>('.card[data-search]');
+  const sections = document.querySelectorAll<HTMLElement>('.make-section');
+
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    if (!q) {
+      cards.forEach((c) => (c.style.display = ''));
+      sections.forEach((s) => (s.style.display = ''));
+      return;
+    }
+    sections.forEach((section) => {
+      const sectionCards = section.querySelectorAll<HTMLElement>('.card[data-search]');
+      let visible = 0;
+      sectionCards.forEach((c) => {
+        const match = (c.dataset.search || '').includes(q);
+        c.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      section.style.display = visible > 0 ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .page { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.1; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; max-width: 60ch; }
+
+  .search { width: 100%; padding: 0.75rem 1rem; background: var(--color-paper-soft); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 0.5rem; font-size: 1rem; margin-bottom: 1.5rem; }
+  .search:focus { outline: none; border-color: var(--color-brand); }
+
+  .jump { display: flex; flex-wrap: wrap; gap: 0.375rem; padding: 0.75rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; margin-bottom: 2rem; position: sticky; top: 60px; z-index: 5; }
+  .jump a { padding: 0.25rem 0.625rem; font-size: 0.85rem; color: var(--color-ink-soft); border-radius: 999px; }
+  .jump a:hover { background: var(--color-brand); color: white; text-decoration: none; }
+
+  .make-section { margin-bottom: 2.5rem; }
+  .make-section h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-brand); }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; }
+  .card { display: block; padding: 0.875rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; color: var(--color-ink); transition: border-color 120ms; }
+  .card:hover { border-color: var(--color-brand); text-decoration: none; }
+  .year { margin: 0 0 0.125rem; font-size: 0.75rem; font-weight: 600; color: var(--color-muted); }
+  .model { margin: 0 0 0.125rem; font-size: 1rem; font-weight: 600; color: var(--color-ink); }
+  .trim { margin: 0 0 0.5rem; font-size: 0.825rem; color: var(--color-muted); }
+  .meta { margin: 0; font-size: 0.8rem; color: var(--color-ink-soft); }
+
+  @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  slotId?: string;
+  label?: string;
+  format?: 'auto' | 'rectangle' | 'horizontal';
+}
+const {
+  slotId = 'auto',
+  label = 'Advertisement',
+  format = 'auto',
+} = Astro.props;
+---
+
+<div class="ad-slot" data-slot-id={slotId} data-format={format} aria-label={label}>
+  {label}
+</div>

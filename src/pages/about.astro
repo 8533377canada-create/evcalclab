@@ -1,0 +1,74 @@
+---
+import Base from '@layouts/Base.astro';
+import { canonical, breadcrumbSchema } from '@lib/seo';
+
+const path = '/about/';
+const title = 'About EV Calc Lab';
+const description = 'EV Calc Lab provides free, transparent calculators for the cost of owning and charging electric vehicles, using public data from EIA, EPA, and the US Census Bureau.';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'About', url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas} noAds={true}>
+  <article class="page">
+    <header class="page-head">
+      <h1>About EV Calc Lab</h1>
+    </header>
+
+    <section class="prose">
+      <p>
+        EV Calc Lab is a free, ad-supported reference site for electric
+        vehicle ownership cost. Our calculators answer the questions
+        prospective EV buyers and current owners actually ask: <em>how much
+        does it cost to charge?</em>, <em>how much will I save vs gas?</em>,
+        <em>what does a road trip cost?</em>, <em>is the federal tax credit
+        worth waiting for?</em>
+      </p>
+
+      <h2>Data sources</h2>
+      <p>
+        Every number in our calculators is sourced from public datasets:
+      </p>
+      <ul>
+        <li><strong>EV model specifications</strong> — battery capacity, range, MPGe, charging speeds, MSRP from the EPA's fueleconomy.gov database</li>
+        <li><strong>Electricity rates</strong> — state-average residential rates from the US Energy Information Administration (EIA)</li>
+        <li><strong>Gas prices</strong> — state-level weekly retail gasoline prices from EIA</li>
+        <li><strong>City data</strong> — population and metropolitan boundaries from the US Census Bureau</li>
+        <li><strong>Charging network specs</strong> — published rates and station counts from each network's public pricing pages</li>
+      </ul>
+
+      <h2>Methodology</h2>
+      <p>
+        All calculators assume 90% charging efficiency (energy from the wall
+        vs energy in the battery) unless otherwise specified. Cost-per-mile
+        calculations use EPA-rated mi/kWh. Range calculations apply
+        published efficiency multipliers for temperature, speed, and
+        climate control. Lease and loan math uses standard automotive
+        finance formulas with money factor × 2400 conversion for APR.
+      </p>
+
+      <h2>What we don't do</h2>
+      <p>
+        We don't sell EVs, accept payment from manufacturers, or recommend
+        specific dealers. Our only revenue is from Google AdSense display
+        ads. Calculators give estimates only — verify specific vehicle and
+        rate data with the manufacturer and your local utility before making
+        purchase decisions.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 2rem; line-height: 1.1; }
+  .prose p { margin: 0 0 1rem; line-height: 1.65; color: var(--color-ink); }
+  .prose h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin: 2rem 0 0.75rem; }
+  .prose ul { margin: 0 0 1rem 1.25rem; }
+  .prose li { margin: 0.375rem 0; }
+</style>

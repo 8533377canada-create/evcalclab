@@ -1,0 +1,100 @@
+---
+import Base from '@layouts/Base.astro';
+import { networks, formatMoney, formatNumber } from '@lib/data';
+import { canonical, breadcrumbSchema } from '@lib/seo';
+
+const path = '/networks/';
+const title = 'US EV Charging Network Comparison (2026)';
+const description = `Side-by-side comparison of ${networks.length} major US EV charging networks: rates, station counts, peak speeds, and compatibility.`;
+
+// Sort by station count desc
+const sorted = [...networks].sort((a, b) => b.station_count - a.station_count);
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Charging Networks', url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Directory</p>
+      <h1>US EV Charging Network Comparison (2026)</h1>
+      <p class="lede">
+        Pricing, coverage, peak charging speed, and connector compatibility
+        for the {networks.length} major US public charging networks. Click
+        any network for its full detail page.
+      </p>
+    </header>
+
+    <section class="block">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Network</th>
+              <th>Member rate</th>
+              <th>Guest rate</th>
+              <th>Peak power</th>
+              <th>US stations</th>
+              <th>Compatibility</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((n) => (
+              <tr>
+                <td><a href={`/networks/${n.slug}/`} class="net-link">{n.name}</a></td>
+                <td>${n.member_rate.toFixed(2)}/kWh</td>
+                <td>${n.non_member_rate.toFixed(2)}/kWh</td>
+                <td>{n.peak_kw} kW</td>
+                <td>{formatNumber(n.station_count)}</td>
+                <td class="compat">{n.compatibility}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>How to choose a charging network</h2>
+      <p>
+        For Tesla drivers, the Supercharger network is the default — it's
+        the largest, fastest, and cheapest. Non-Tesla drivers should look
+        at <a href="/networks/electrify-america/">Electrify America</a> and
+        <a href="/networks/evgo/">EVgo</a> for road-trip coverage, both of
+        which offer subscription plans that pay back after about 1,000 miles
+        of fast charging per year.
+      </p>
+      <p>
+        Home-charging users rarely need a public network membership at all
+        — DC fast charging is roughly 3× the cost of home charging, so use
+        it only for road trips or when you can't reach home before running
+        out. The <a href="/charging-cost-calculator/">Charging Cost Calculator</a>
+        can show you exactly what each session would cost.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.1; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; max-width: 60ch; }
+
+  .block { margin: 2.5rem 0; }
+  .block h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1rem; }
+  .block p { margin: 0 0 1rem; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--color-line); }
+  th { background: var(--color-paper-soft); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); }
+  .net-link { font-weight: 600; }
+  .compat { font-size: 0.825rem; color: var(--color-muted); }
+</style>

@@ -1,0 +1,180 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { cities, slugifyCity, cityCountry, provinceName, formatMoney } from '@lib/data';
+import { canonical, breadcrumbSchema } from '@lib/seo';
+
+const path = '/cities/';
+const usCities = cities.filter((c) => cityCountry(c) === 'US');
+const caCities = cities.filter((c) => cityCountry(c) === 'CA');
+const title = `EV Charging Cost in ${usCities.length} US Cities + ${caCities.length} Canadian Metros`;
+const description = `Local electricity rates, gas prices, and annual EV savings calculated for ${usCities.length} US cities and ${caCities.length} major Canadian metros.`;
+
+// Top US cities by population
+const popular = [...usCities].sort((a, b) => b.population - a.population).slice(0, 50);
+
+// Top Canadian metros
+const popularCA = [...caCities].sort((a, b) => b.population - a.population);
+
+// Group US cities by state for full list
+const byState = usCities.reduce((acc, c) => {
+  (acc[c.state] = acc[c.state] || []).push(c);
+  return acc;
+}, {} as Record<string, typeof cities>);
+
+const stateAbbrevs = Object.keys(byState).sort();
+stateAbbrevs.forEach((s) => byState[s].sort((a, b) => a.city.localeCompare(b.city)));
+
+// Group Canadian cities by province
+const byProvince = caCities.reduce((acc, c) => {
+  (acc[c.state] = acc[c.state] || []).push(c);
+  return acc;
+}, {} as Record<string, typeof cities>);
+const provinceAbbrevs = Object.keys(byProvince).sort();
+provinceAbbrevs.forEach((p) => byProvince[p].sort((a, b) => b.population - a.population));
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Cities', url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Directory</p>
+      <h1>EV Charging Cost in {usCities.length} US Cities + {caCities.length} Canadian Metros</h1>
+      <p class="lede">
+        Local electricity rate, gas price, and annual EV savings calculated
+        for {usCities.length} US cities across all 50 states, plus {caCities.length}
+        major Canadian metros (Toronto/GTA, Montreal, Vancouver, Calgary, and more).
+        Click any city for full breakdown.
+      </p>
+    </header>
+
+    <input
+      type="search"
+      id="search"
+      placeholder={`Search ${cities.length} cities...`}
+      class="search"
+      aria-label="Search cities"
+    />
+
+    <section class="block">
+      <h2>50 most populous cities</h2>
+      <div class="grid">
+        {popular.map((c) => (
+          <a
+            href={`/cities/${slugifyCity(c)}/`}
+            class="card"
+            data-search={`${c.city} ${c.state}`.toLowerCase()}
+          >
+            <p class="city">{c.city}</p>
+            <p class="state">{c.state}</p>
+            <p class="meta">${c.electricity_rate.toFixed(3)}/kWh · ${c.gas_price.toFixed(2)}/gal</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <AdSlot slotId="cities-list-mid" />
+
+    <section class="block">
+      <h2>🍁 Major Canadian metros</h2>
+      <p style="margin: 0 0 1rem; color: var(--color-muted); font-size: 0.925rem;">
+        Rates converted to USD for calculator consistency. Quebec has the
+        lowest residential rates in North America; Vancouver pays the highest
+        gas prices.
+      </p>
+      <div class="grid">
+        {popularCA.map((c) => (
+          <a
+            href={`/cities/${slugifyCity(c)}/`}
+            class="card ca-card"
+            data-search={`${c.city} ${c.state} canada ${provinceName(c.state).toLowerCase()}`.toLowerCase()}
+          >
+            <p class="city">{c.city}</p>
+            <p class="state">{provinceName(c.state)}</p>
+            <p class="meta">${c.electricity_rate.toFixed(3)}/kWh · ${c.gas_price.toFixed(2)}/gal</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <nav class="jump">
+      {stateAbbrevs.map((s) => (
+        <a href={`#state-${s.toLowerCase()}`}>{s}</a>
+      ))}
+    </nav>
+
+    <section class="block">
+      <h2>All cities by state</h2>
+      {stateAbbrevs.map((state) => (
+        <div class="state-section" id={`state-${state.toLowerCase()}`}>
+          <h3>{state} ({byState[state].length})</h3>
+          <div class="city-list">
+            {byState[state].map((c) => (
+              <a
+                href={`/cities/${slugifyCity(c)}/`}
+                class="city-link"
+                data-search={`${c.city} ${c.state}`.toLowerCase()}
+              >
+                {c.city}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const search = document.getElementById('search') as HTMLInputElement;
+  const cards = document.querySelectorAll<HTMLElement>('[data-search]');
+
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    cards.forEach((c) => {
+      const match = !q || (c.dataset.search || '').includes(q);
+      c.style.display = match ? '' : 'none';
+    });
+  });
+</script>
+
+<style>
+  .page { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.1; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; max-width: 60ch; }
+
+  .search { width: 100%; padding: 0.75rem 1rem; background: var(--color-paper-soft); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 0.5rem; font-size: 1rem; margin-bottom: 1.5rem; }
+  .search:focus { outline: none; border-color: var(--color-brand); }
+
+  .block { margin: 2.5rem 0; }
+  .block h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--color-brand); }
+
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+  .card { display: block; padding: 0.75rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; color: var(--color-ink); }
+  .card:hover { border-color: var(--color-brand); text-decoration: none; }
+  .ca-card { border-left: 3px solid #FF0000; }
+  .city { margin: 0; font-size: 0.95rem; font-weight: 600; }
+  .state { margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--color-muted); }
+  .meta { margin: 0.375rem 0 0; font-size: 0.75rem; color: var(--color-ink-soft); }
+
+  .jump { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.75rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; margin-bottom: 2rem; position: sticky; top: 60px; z-index: 5; }
+  .jump a { padding: 0.2rem 0.5rem; font-size: 0.8rem; color: var(--color-ink-soft); border-radius: 999px; }
+  .jump a:hover { background: var(--color-brand); color: white; text-decoration: none; }
+
+  .state-section { margin-bottom: 1.5rem; }
+  .state-section h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 0.5rem; }
+  .city-list { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .city-link { padding: 0.25rem 0.625rem; font-size: 0.825rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 999px; color: var(--color-ink-soft); }
+  .city-link:hover { border-color: var(--color-brand); color: var(--color-brand); text-decoration: none; }
+
+  @media (max-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

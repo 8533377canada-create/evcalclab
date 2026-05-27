@@ -1,0 +1,245 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import {
+  cities,
+  evModels,
+  slugifyCity,
+  US_AVG_ELECTRICITY_RATE,
+  US_AVG_GAS_PRICE,
+  US_AVG_MPG,
+  US_AVG_ANNUAL_MILES,
+  CAD_USD_RATE,
+  cityCountry,
+  localAvgElec,
+  localAvgGas,
+  provinceName,
+  formatMoney,
+  formatNumber,
+} from '@lib/data';
+import { canonical, articleSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+export async function getStaticPaths() {
+  return cities.map((c) => ({
+    params: { slug: slugifyCity(c) },
+    props: { city: c },
+  }));
+}
+
+const { city } = Astro.props;
+const country = cityCountry(city);
+const isCA = country === 'CA';
+const stateLabel = isCA ? provinceName(city.state) : city.state;
+const path = `/cities/${slugifyCity(city)}/`;
+const title = `EV Charging Cost in ${city.city}, ${city.state} (2026)`;
+const description = `Cost to charge an EV in ${city.city}, ${stateLabel}: $${city.electricity_rate.toFixed(3)}/kWh local electricity, $${city.gas_price.toFixed(2)}/gal gas${isCA ? ' (USD equivalent)' : ''}. Annual EV savings calculated for 5 popular models.`;
+
+// Compare local rate to national average (country-aware)
+const avgElec = localAvgElec(city);
+const avgGas = localAvgGas(city);
+const avgLabel = isCA ? 'Canadian' : 'US';
+const rateVsAvg = ((city.electricity_rate - avgElec) / avgElec) * 100;
+const gasVsAvg = ((city.gas_price - avgGas) / avgGas) * 100;
+
+// Canadian CAD equivalents
+const cadElec = city.electricity_rate / CAD_USD_RATE;
+const cadGas = city.gas_price / CAD_USD_RATE;
+const cadGasPerLiter = cadGas / 3.785;
+
+// Top 5 popular models
+const popularModelKeys = [
+  'Model 3 Long Range',
+  'Model Y Long Range',
+  'F-150 Lightning',
+  'Mustang Mach-E',
+  'Bolt EV',
+];
+
+const popularModels = popularModelKeys
+  .map((key) => evModels.find((m) => m.model.includes(key) && m.year === 2024))
+  .filter(Boolean) as typeof evModels;
+
+// Annual EV vs gas savings
+const evAnnual = (US_AVG_ANNUAL_MILES / 3.5) * city.electricity_rate;
+const gasAnnual = (US_AVG_ANNUAL_MILES / US_AVG_MPG) * city.gas_price;
+const savings = gasAnnual - evAnnual;
+
+const faqs = [
+  {
+    question: `How much does it cost to charge an EV in ${city.city}?`,
+    answer: `At ${city.city}'s residential electricity rate of $${city.electricity_rate.toFixed(3)}/kWh, charging a typical 75 kWh EV from 0–100% costs about ${formatMoney((75 * city.electricity_rate) / 0.9)} at 90% efficiency. That's ${rateVsAvg >= 0 ? Math.abs(rateVsAvg).toFixed(0) + '% more' : Math.abs(rateVsAvg).toFixed(0) + '% less'} than the US average.`,
+  },
+  {
+    question: `Is owning an EV worth it in ${city.city}, ${city.state}?`,
+    answer: `At local rates, an EV driver saves about ${formatMoney(savings)}/year in fuel costs vs a 25 MPG gas car at $${city.gas_price.toFixed(2)}/gallon (${formatNumber(US_AVG_ANNUAL_MILES)} miles/year). Over 5 years that's ${formatMoney(savings * 5)} — before accounting for maintenance savings (~$500–700/yr additional) and the $7,500 federal tax credit on qualifying purchases.`,
+  },
+  {
+    question: `Where can I charge my EV in ${city.city}?`,
+    answer: `Public DC fast charging in ${city.city} is available through Tesla Superchargers, Electrify America, EVgo, and ChargePoint stations. Use the PlugShare or A Better Routeplanner apps to find specific locations. Public DC fast charging typically costs $0.40–$0.55/kWh — 2.5–3× the local home rate of $${city.electricity_rate.toFixed(3)}/kWh, so home charging is dramatically cheaper for daily driving.`,
+  },
+  {
+    question: isCA
+      ? `Does ${stateLabel} offer EV incentives beyond the federal iZEV program?`
+      : `Does ${city.state} offer EV incentives beyond the federal credit?`,
+    answer: isCA
+      ? `${stateLabel} stacks with the Canadian federal iZEV program ($5,000 rebate for qualifying BEVs under $55,000 MSRP). Provincial top-ups: BC offers up to $4,000 (CleanBC), Quebec up to $7,000 (Roulez vert), Nova Scotia up to $3,000, and New Brunswick up to $5,000. Ontario, Alberta, and Saskatchewan do not currently offer provincial EV purchase rebates but provide reduced registration fees and HOV lane access.`
+      : `${city.state} EV incentives vary — most states offer rebates of $1,000–$4,000 for EV purchases, plus reduced registration fees and utility rebates for home charger installation. Check ${city.state}'s Department of Transportation or energy office website for current programs. The federal $7,500 tax credit stacks with state incentives.`,
+  },
+];
+
+const schemas = [
+  articleSchema({
+    title,
+    description,
+    url: canonical(path),
+  }),
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Cities', url: '/cities/' },
+    { name: `${city.city}, ${city.state}`, url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">{isCA ? `${stateLabel}, Canada` : city.state}</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        {city.city} sits at <strong>${city.electricity_rate.toFixed(3)}/kWh</strong> for
+        residential electricity — {rateVsAvg >= 0 ? `${rateVsAvg.toFixed(0)}% above` : `${Math.abs(rateVsAvg).toFixed(0)}% below`}
+        {' '}the {avgLabel} average. Gasoline runs <strong>${city.gas_price.toFixed(2)}/gal</strong>,
+        {' '}{gasVsAvg >= 0 ? `${gasVsAvg.toFixed(0)}% above` : `${Math.abs(gasVsAvg).toFixed(0)}% below`} {avgLabel.toLowerCase()} average.
+      </p>
+      {isCA && (
+        <p class="lede-note">
+          Rates shown in USD for cross-region calculator consistency.
+          Local equivalent: <strong>${cadElec.toFixed(3)} CAD/kWh</strong>,
+          <strong> ${cadGasPerLiter.toFixed(2)} CAD/L</strong>.
+        </p>
+      )}
+    </header>
+
+    <section class="rate-cards">
+      <div class="rate-card">
+        <p class="rc-label">Local electricity</p>
+        <p class="rc-value">${city.electricity_rate.toFixed(3)}<span>/kWh</span></p>
+        <p class="rc-vs">vs ${US_AVG_ELECTRICITY_RATE.toFixed(3)} US avg</p>
+      </div>
+      <div class="rate-card">
+        <p class="rc-label">Local gasoline</p>
+        <p class="rc-value">${city.gas_price.toFixed(2)}<span>/gal</span></p>
+        <p class="rc-vs">vs ${US_AVG_GAS_PRICE.toFixed(2)} US avg</p>
+      </div>
+      <div class="rate-card highlight">
+        <p class="rc-label">EV vs gas savings (annual)</p>
+        <p class="rc-value">{formatMoney(savings)}</p>
+        <p class="rc-vs">at 12,000 mi/year</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Cost to charge popular EVs in {city.city}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Vehicle</th><th>Battery</th><th>Full charge cost</th><th>Annual cost ({formatNumber(US_AVG_ANNUAL_MILES)} mi)</th></tr>
+          </thead>
+          <tbody>
+            {popularModels.map((m) => (
+              <tr>
+                <td><a href={`/cars/${m.make.toLowerCase()}-${m.model.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${m.year}-${m.trim.toLowerCase()}/`}>{m.year} {m.make} {m.model}</a></td>
+                <td>{m.battery_kwh} kWh</td>
+                <td>{formatMoney((m.battery_kwh * city.electricity_rate) / 0.9)}</td>
+                <td>{formatMoney((US_AVG_ANNUAL_MILES / m.mi_per_kWh) * city.electricity_rate)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="cta-link">
+        <a href="/cars/">See all 75 EV models with local cost numbers →</a>
+      </p>
+    </section>
+
+    <AdSlot slotId="city-detail-mid" />
+
+    <section class="block">
+      <h2>EV vs gas annual cost in {city.city}</h2>
+      <div class="compare">
+        <div class="compare-side ev">
+          <p class="compare-label">EV (3.5 mi/kWh)</p>
+          <p class="compare-big">{formatMoney(evAnnual)}</p>
+          <p class="compare-detail">{formatNumber(US_AVG_ANNUAL_MILES / 3.5)} kWh × ${city.electricity_rate.toFixed(3)}</p>
+        </div>
+        <div class="compare-side gas">
+          <p class="compare-label">Gas car (25 MPG)</p>
+          <p class="compare-big">{formatMoney(gasAnnual)}</p>
+          <p class="compare-detail">{(US_AVG_ANNUAL_MILES / US_AVG_MPG).toFixed(0)} gal × ${city.gas_price.toFixed(2)}</p>
+        </div>
+      </div>
+      <p class="cta-link" style="margin-top: 1rem;">
+        <a href="/ev-vs-gas-savings-calculator/">Calculate savings for your driving →</a>
+      </p>
+    </section>
+
+    <section class="block prose">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.15; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; }
+  .lede-note { margin: 0.75rem 0 0; padding: 0.625rem 0.875rem; background: var(--color-paper-soft); border-left: 3px solid var(--color-brand); border-radius: 0.25rem; font-size: 0.875rem; color: var(--color-ink-soft); }
+
+  .rate-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2rem; }
+  .rate-card { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.625rem; padding: 1.125rem; }
+  .rate-card.highlight { background: var(--color-brand); border-color: var(--color-brand); color: white; }
+  .rate-card.highlight .rc-label, .rate-card.highlight .rc-vs { color: rgba(255,255,255,0.8); }
+  .rate-card.highlight .rc-value { color: white; }
+  .rc-label { margin: 0; font-size: 0.8rem; color: var(--color-muted); font-weight: 500; }
+  .rc-value { margin: 0.25rem 0; font-size: 1.875rem; font-weight: 700; color: var(--color-brand); letter-spacing: -0.02em; line-height: 1; }
+  .rc-value span { font-size: 0.875rem; color: var(--color-muted); font-weight: 500; margin-left: 0.125rem; }
+  .rc-vs { margin: 0; font-size: 0.75rem; color: var(--color-muted); }
+
+  .block { margin: 2.5rem 0; }
+  .block h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+  .block p { margin: 0 0 0.75rem; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+  th, td { padding: 0.625rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-line); }
+  th { background: var(--color-paper-soft); font-weight: 600; font-size: 0.825rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); }
+
+  .cta-link { font-size: 0.925rem; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .compare-side { padding: 1.25rem; border: 1px solid var(--color-line); border-radius: 0.625rem; background: var(--color-paper-soft); }
+  .compare-side.gas { background: var(--color-paper); }
+  .compare-label { margin: 0; font-size: 0.825rem; color: var(--color-muted); font-weight: 600; }
+  .compare-big { margin: 0.5rem 0 0.25rem; font-size: 2.125rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .compare-side.ev .compare-big { color: var(--color-brand); }
+  .compare-detail { margin: 0; font-size: 0.85rem; color: var(--color-muted); }
+
+  .prose details { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 0.875rem 1rem; margin-bottom: 0.5rem; }
+  .prose details summary { font-weight: 600; cursor: pointer; }
+  .prose details p { margin: 0.625rem 0 0; color: var(--color-ink-soft); }
+
+  @media (max-width: 768px) {
+    .rate-cards { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+  }
+</style>

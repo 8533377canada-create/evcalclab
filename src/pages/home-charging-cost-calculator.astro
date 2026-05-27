@@ -1,0 +1,184 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/home-charging-cost-calculator/';
+const title = 'Home EV Charging Cost Calculator';
+const description = 'Calculate your weekly, monthly, and annual home charging cost — with time-of-use (TOU) rates for peak vs off-peak savings.';
+
+const faqs = [
+  {
+    question: 'How much does it cost to charge an EV at home each month?',
+    answer: 'For an average driver (1,000 miles/month, 3.5 mi/kWh EV, $0.16/kWh electricity), home charging costs about $46/month — or roughly $550/year. With time-of-use rates and off-peak charging at $0.10/kWh, the same usage drops to around $29/month ($350/year).',
+  },
+  {
+    question: 'Are time-of-use (TOU) rates worth switching to?',
+    answer: 'For EV owners who can charge overnight, almost always yes. TOU plans typically charge $0.08–$0.12/kWh overnight (off-peak) and $0.30–$0.40/kWh during the day (peak). If you charge 80%+ at home during off-peak hours, you can cut your charging bill by 30–50%. Verify with your utility — most major US utilities offer EV-specific TOU plans.',
+  },
+  {
+    question: 'Does the calculator include the Level 2 charger installation cost?',
+    answer: 'No — this is for ongoing electricity costs only. A Level 2 home charger costs $400–800 for the hardware and $500–2,000 for installation depending on panel proximity and amperage upgrades. The federal tax credit covers 30% of the installation cost up to $1,000.',
+  },
+  {
+    question: 'Why is my actual utility bill higher than this estimate?',
+    answer: 'The calculator uses your delivery rate ($/kWh consumed). Your full utility bill also includes fixed monthly charges (service fee, distribution charges, taxes) that don\'t vary with usage. Those add $15–40/month regardless of how much you charge. To isolate just the EV impact, look at your "energy used" line, not the total.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        Estimate your weekly, monthly, and annual home charging bill — and
+        see exactly how much you save with time-of-use (TOU) overnight rates
+        vs flat-rate billing.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="miles">Miles driven per week</label>
+          <input class="calc-input" type="number" id="miles" min="0" max="2000" step="10" value="230" />
+        </div>
+        <div>
+          <label class="calc-label" for="efficiency">EV efficiency (mi/kWh)</label>
+          <input class="calc-input" type="number" id="efficiency" min="1" max="6" step="0.1" value="3.5" />
+        </div>
+        <div>
+          <label class="calc-label" for="flat">Flat rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="flat" min="0.01" max="1" step="0.01" value="0.16" />
+        </div>
+        <div>
+          <label class="calc-label" for="charger-eff">Charging efficiency (%)</label>
+          <input class="calc-input" type="number" id="charger-eff" min="70" max="100" value="90" />
+        </div>
+        <div>
+          <label class="calc-label" for="offpeak">Off-peak rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="offpeak" min="0.01" max="1" step="0.01" value="0.10" />
+        </div>
+        <div>
+          <label class="calc-label" for="peak">Peak rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="peak" min="0.01" max="1" step="0.01" value="0.30" />
+        </div>
+        <div style="grid-column: span 2;">
+          <label class="calc-label" for="offpeak-pct">% charged during off-peak hours: <strong id="offpeak-pct-val">80%</strong></label>
+          <input class="calc-input" type="range" id="offpeak-pct" min="0" max="100" step="5" value="80" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">Monthly cost (TOU)</p>
+            <p class="calc-result-headline" id="r-monthly">$0</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Weekly cost (TOU):</span> <strong id="r-weekly">$0</strong></p>
+            <p><span>Annual cost (TOU):</span> <strong id="r-annual">$0</strong></p>
+            <p><span>Annual at flat rate:</span> <strong id="r-flat-annual">$0</strong></p>
+            <p><span>TOU savings:</span> <strong id="r-savings">$0/year</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="home-after-result" />
+
+    <section class="prose">
+      <h2>How home charging cost is calculated</h2>
+      <p>
+        Weekly energy use is your miles driven divided by your EV's
+        efficiency. Multiply by your weighted electricity rate (combining
+        peak and off-peak) and divide by charging efficiency for the
+        as-billed kWh:
+      </p>
+      <p>
+        <code>kWh/week = miles / efficiency / charging efficiency</code><br>
+        <code>weighted rate = (off-peak% × off-peak rate) + ((1 − off-peak%) × peak rate)</code><br>
+        <code>weekly cost = kWh/week × weighted rate</code>
+      </p>
+      <p>
+        Example: 230 mi/week, 3.5 mi/kWh, 90% charging efficiency = 73 kWh/week.
+        At 80% off-peak ($0.10) and 20% peak ($0.30), weighted rate is
+        $0.14/kWh → <strong>$10.22/week</strong>, or about $531/year.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const miles = $('miles');
+  const efficiency = $('efficiency');
+  const flat = $('flat');
+  const chargerEff = $('charger-eff');
+  const offpeak = $('offpeak');
+  const peak = $('peak');
+  const offpeakPct = $('offpeak-pct');
+  const pctVal = document.getElementById('offpeak-pct-val')!;
+
+  const fmt = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const fmt2 = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+  function recalc() {
+    const m = parseFloat(miles.value) || 0;
+    const e = parseFloat(efficiency.value) || 3.5;
+    const f = parseFloat(flat.value) || 0.16;
+    const ce = (parseFloat(chargerEff.value) || 90) / 100;
+    const op = parseFloat(offpeak.value) || 0.10;
+    const pk = parseFloat(peak.value) || 0.30;
+    const opp = (parseFloat(offpeakPct.value) || 80) / 100;
+
+    pctVal.textContent = (opp * 100).toFixed(0) + '%';
+
+    const weeklyKwh = m / e / ce;
+    const weighted = opp * op + (1 - opp) * pk;
+    const weeklyCost = weeklyKwh * weighted;
+    const monthlyCost = weeklyCost * 4.33;
+    const annualCost = weeklyCost * 52;
+    const flatAnnual = weeklyKwh * f * 52;
+    const savings = flatAnnual - annualCost;
+
+    document.getElementById('r-monthly')!.textContent = fmt(monthlyCost);
+    document.getElementById('r-weekly')!.textContent = fmt2(weeklyCost);
+    document.getElementById('r-annual')!.textContent = fmt(annualCost);
+    document.getElementById('r-flat-annual')!.textContent = fmt(flatAnnual);
+    document.getElementById('r-savings')!.textContent =
+      (savings >= 0 ? '+' : '') + fmt(Math.abs(savings)) + '/year';
+  }
+
+  [miles, efficiency, flat, chargerEff, offpeak, peak, offpeakPct].forEach((el) =>
+    el.addEventListener('input', recalc)
+  );
+  recalc();
+</script>

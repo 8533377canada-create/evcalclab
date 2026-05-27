@@ -1,0 +1,70 @@
+---
+import Base from '@layouts/Base.astro';
+
+const calculators = [
+  { href: '/charging-cost-calculator/', label: 'Charging Cost' },
+  { href: '/ev-vs-gas-savings-calculator/', label: 'EV vs Gas Savings' },
+  { href: '/home-charging-cost-calculator/', label: 'Home Charging Cost' },
+  { href: '/road-trip-cost-calculator/', label: 'Road Trip Cost' },
+  { href: '/charging-time-calculator/', label: 'Charging Time' },
+  { href: '/range-calculator/', label: 'Real-World Range' },
+  { href: '/tco-calculator/', label: 'Total Cost of Ownership' },
+  { href: '/lease-vs-buy-calculator/', label: 'Lease vs Buy' },
+];
+---
+
+<Base title="404 — Page Not Found" description="The page you're looking for doesn't exist. Browse the EV Calc Lab calculators instead." path="/404/" noAds={true}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">404</p>
+      <h1>Page not found</h1>
+      <p class="lede">
+        The URL you tried doesn't exist on EV Calc Lab. It might have been
+        moved, mistyped, or never existed in the first place.
+      </p>
+    </header>
+
+    <section class="block">
+      <a href="/" class="primary">← Back to homepage</a>
+    </section>
+
+    <section class="block">
+      <h2>Or pick a calculator</h2>
+      <div class="grid">
+        {calculators.map((c) => (
+          <a href={c.href} class="calc-link">{c.label}</a>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Or browse the directories</h2>
+      <div class="grid">
+        <a href="/cars/" class="calc-link">75 EV models</a>
+        <a href="/cities/" class="calc-link">550 US cities</a>
+        <a href="/networks/" class="calc-link">10 charging networks</a>
+        <a href="/guides/" class="calc-link">20 guides</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 720px; margin: 0 auto; padding: 4rem 1.25rem; text-align: center; }
+  .page-head { margin-bottom: 2.5rem; }
+  .kicker { color: var(--color-brand); font-size: 4rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin: 0 0 1rem; }
+  .page-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.1; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; max-width: 50ch; margin-left: auto; margin-right: auto; }
+
+  .block { margin: 2rem 0; }
+  .block h2 { font-size: 1.05rem; font-weight: 600; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 1rem; }
+
+  .primary { display: inline-block; padding: 0.75rem 1.5rem; background: var(--color-brand); color: white; border-radius: 0.5rem; font-weight: 600; }
+  .primary:hover { background: var(--color-brand-dark); text-decoration: none; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .calc-link { padding: 0.625rem 1rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; color: var(--color-ink); font-size: 0.95rem; }
+  .calc-link:hover { border-color: var(--color-brand); color: var(--color-brand); text-decoration: none; }
+
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,250 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/lease-vs-buy-calculator/';
+const title = 'EV Lease vs Buy Calculator';
+const description = 'Compare leasing vs buying any electric vehicle. Side-by-side monthly payments, total cost, and break-even analysis with the federal EV tax credit.';
+
+const faqs = [
+  {
+    question: 'Is it better to lease or buy an EV?',
+    answer: 'For most buyers, leasing an EV is more cost-effective in the short term (under 4 years) because the federal $7,500 tax credit is applied through the lease and EVs depreciate faster than ICE vehicles. Buying wins long-term (5+ years of ownership) because lease payments continue indefinitely while loan payments end. The calculator below shows the break-even point for your specific scenario.',
+  },
+  {
+    question: 'Why is EV depreciation so high?',
+    answer: 'EVs depreciate 30–50% in the first 3 years versus 20–30% for comparable ICE vehicles. Reasons: rapidly improving battery technology making older EVs less competitive, manufacturer price cuts (Tesla cut prices 20% in 2023–2024), and uncertainty about battery longevity. Tesla Model 3 and Model Y hold value best; Hyundai/Kia EVs and Chevy Bolt depreciate fastest.',
+  },
+  {
+    question: 'How does the $7,500 tax credit work in a lease?',
+    answer: 'In a lease, the leasing bank (not you) gets the $7,500 commercial clean vehicle credit. Most manufacturers pass this through as a "lease cash" incentive that reduces the capitalized cost — effectively giving you the credit upfront without needing to qualify under personal income limits or vehicle MSRP/assembly requirements. This is why leasing makes EVs that don\'t qualify for the personal tax credit (income too high, or model not on the approved list) much more attractive.',
+  },
+  {
+    question: 'What residual value should I use?',
+    answer: 'Manufacturer-set lease residuals run 50–62% for 36-month EV leases. Real-world resale after 36 months is often lower (35–50%) because of depreciation pressure. For lease math, use the contract residual. For buy math (your expected resale), use a real-world estimate — check Kelley Blue Book or CarGurus for comparable model + year + miles.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        Compare leasing vs buying any EV — monthly payments, total cost over
+        your planned ownership period, and the break-even crossover point
+        where buying starts to save money.
+      </p>
+    </header>
+
+    <section class="calc">
+      <h3 style="margin: 0 0 0.875rem; font-size: 1rem;">Vehicle</h3>
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="msrp">Vehicle price (MSRP)</label>
+          <input class="calc-input" type="number" id="msrp" min="15000" max="200000" step="500" value="45000" />
+        </div>
+        <div>
+          <label class="calc-label" for="down">Down payment / drive-off ($)</label>
+          <input class="calc-input" type="number" id="down" min="0" max="50000" step="100" value="3000" />
+        </div>
+      </div>
+
+      <h3 style="margin: 1.25rem 0 0.875rem; font-size: 1rem;">Lease</h3>
+      <div class="calc-grid-3">
+        <div>
+          <label class="calc-label" for="lease-months">Lease length (months)</label>
+          <input class="calc-input" type="number" id="lease-months" min="12" max="60" step="6" value="36" />
+        </div>
+        <div>
+          <label class="calc-label" for="lease-apr">Lease APR (%)</label>
+          <input class="calc-input" type="number" id="lease-apr" min="0" max="20" step="0.1" value="5.0" />
+        </div>
+        <div>
+          <label class="calc-label" for="residual">Residual (% of MSRP)</label>
+          <input class="calc-input" type="number" id="residual" min="20" max="80" step="1" value="55" />
+        </div>
+      </div>
+
+      <h3 style="margin: 1.25rem 0 0.875rem; font-size: 1rem;">Buy / Finance</h3>
+      <div class="calc-grid-3">
+        <div>
+          <label class="calc-label" for="loan-months">Loan length (months)</label>
+          <input class="calc-input" type="number" id="loan-months" min="12" max="84" step="12" value="60" />
+        </div>
+        <div>
+          <label class="calc-label" for="loan-apr">Loan APR (%)</label>
+          <input class="calc-input" type="number" id="loan-apr" min="0" max="20" step="0.1" value="6.5" />
+        </div>
+        <div>
+          <label class="calc-label" for="own-months">Planned ownership (months)</label>
+          <input class="calc-input" type="number" id="own-months" min="12" max="120" step="6" value="60" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="lease-buy-grid">
+          <div>
+            <p class="result-caption">LEASE — monthly payment</p>
+            <p class="calc-result-headline" id="r-lease-monthly" style="font-size: 2rem;">$0</p>
+            <p class="result-sub">Total lease cost: <strong id="r-lease-total">$0</strong></p>
+          </div>
+          <div>
+            <p class="result-caption">BUY — monthly payment</p>
+            <p class="calc-result-headline" id="r-buy-monthly" style="font-size: 2rem;">$0</p>
+            <p class="result-sub">Cost over <span id="r-own-months">60</span> months: <strong id="r-buy-total">$0</strong></p>
+          </div>
+        </div>
+        <div class="rec" id="r-rec">—</div>
+      </div>
+    </section>
+
+    <AdSlot slotId="lease-after-result" />
+
+    <section class="prose">
+      <h2>How lease vs buy is calculated</h2>
+      <p>
+        <strong>Lease monthly payment</strong> has two parts: depreciation
+        (price minus residual, spread across the lease term) plus a finance
+        charge based on the money factor (APR / 2400) applied to the average
+        of the cap cost and residual:
+      </p>
+      <p>
+        <code>monthly depreciation = (price − down − residual) / lease months</code><br>
+        <code>monthly finance = (price + residual − down) × (APR / 2400)</code><br>
+        <code>lease payment = depreciation + finance</code>
+      </p>
+      <p>
+        <strong>Buy monthly payment</strong> uses the standard amortization
+        formula. The "cost over ownership period" subtracts your estimated
+        resale value at the end:
+      </p>
+      <p>
+        <code>buy payment = P × r × (1 + r)^n / ((1 + r)^n − 1)</code>
+      </p>
+      <p>
+        where P is principal (price − down), r is monthly rate (APR/12/100),
+        and n is loan months. The total cost over your ownership period
+        accounts for additional months after the loan is paid off (where
+        you own the car free and clear).
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .lease-buy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .result-sub {
+    margin: 0.375rem 0 0;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .rec {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-paper);
+    border: 1px solid var(--color-brand);
+    border-radius: 0.5rem;
+    color: var(--color-brand);
+    font-weight: 600;
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .lease-buy-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const msrp = $('msrp');
+  const down = $('down');
+  const leaseMonths = $('lease-months');
+  const leaseApr = $('lease-apr');
+  const residual = $('residual');
+  const loanMonths = $('loan-months');
+  const loanApr = $('loan-apr');
+  const ownMonths = $('own-months');
+
+  const fmt = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  function recalc() {
+    const price = parseFloat(msrp.value) || 0;
+    const dn = parseFloat(down.value) || 0;
+    const lm = parseFloat(leaseMonths.value) || 36;
+    const lApr = parseFloat(leaseApr.value) || 5.0;
+    const resPct = (parseFloat(residual.value) || 55) / 100;
+    const ln = parseFloat(loanMonths.value) || 60;
+    const lnApr = parseFloat(loanApr.value) || 6.5;
+    const om = parseFloat(ownMonths.value) || 60;
+
+    const residualValue = price * resPct;
+    const monthlyDep = (price - dn - residualValue) / lm;
+    const monthlyFin = (price + residualValue - dn) * (lApr / 2400);
+    const leaseMonthly = monthlyDep + monthlyFin;
+    const leaseTotal = leaseMonthly * lm + dn;
+
+    const principal = price - dn;
+    const r = lnApr / 100 / 12;
+    const buyMonthly = r === 0 ? principal / ln :
+      (principal * r * Math.pow(1 + r, ln)) / (Math.pow(1 + r, ln) - 1);
+    const paidMonths = Math.min(om, ln);
+    const freeMonths = Math.max(0, om - ln);
+    const buyCostTotal = dn + buyMonthly * paidMonths + 0 * freeMonths;
+    // Estimate resale at end of ownership: simple linear depreciation toward residual
+    const resaleFraction = Math.max(0.2, 1 - (om / 60) * (1 - resPct));
+    const expectedResale = price * resaleFraction;
+    const buyNet = buyCostTotal - expectedResale;
+
+    document.getElementById('r-lease-monthly')!.textContent = fmt(leaseMonthly);
+    document.getElementById('r-lease-total')!.textContent = fmt(leaseTotal);
+    document.getElementById('r-buy-monthly')!.textContent = fmt(buyMonthly);
+    document.getElementById('r-buy-total')!.textContent = fmt(buyNet);
+    document.getElementById('r-own-months')!.textContent = String(om);
+
+    const rec = document.getElementById('r-rec')!;
+    if (leaseTotal < buyNet) {
+      const savings = buyNet - leaseTotal;
+      rec.textContent = `Leasing saves ${fmt(savings)} over ${om} months`;
+    } else {
+      const savings = leaseTotal - buyNet;
+      rec.textContent = `Buying saves ${fmt(savings)} over ${om} months`;
+    }
+  }
+
+  [msrp, down, leaseMonths, leaseApr, residual, loanMonths, loanApr, ownMonths].forEach((el) =>
+    el.addEventListener('input', recalc)
+  );
+  recalc();
+</script>

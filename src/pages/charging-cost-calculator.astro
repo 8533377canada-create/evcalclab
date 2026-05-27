@@ -1,0 +1,225 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/charging-cost-calculator/';
+const title = 'EV Charging Cost Calculator';
+const description = 'Calculate how much it costs to charge any electric vehicle at home or on the road. Free, accurate, instant results.';
+
+const presets = [
+  { label: 'Tesla Model 3', battery: 75 },
+  { label: 'Tesla Model Y', battery: 75 },
+  { label: 'Ford F-150 Lightning', battery: 131 },
+  { label: 'Chevy Bolt EV', battery: 65 },
+  { label: 'Hyundai Ioniq 5', battery: 77.4 },
+  { label: 'Rivian R1T', battery: 135 },
+];
+
+const faqs = [
+  {
+    question: 'How much does it cost to fully charge an EV?',
+    answer: 'For a typical EV with a 75 kWh battery and US average residential electricity at $0.16/kWh, a full 0 to 100% home charge costs about $13.30 (accounting for ~10% charging losses). Public DC fast charging at $0.43/kWh would cost roughly $35.80.',
+  },
+  {
+    question: 'What is charging efficiency and why does it matter?',
+    answer: 'Some energy is lost as heat during charging. Home Level 2 chargers are about 88–92% efficient. DC fast chargers run 90–94%. The calculator uses 90% by default — set it to 95% if you have a high-end home charger or 85% for older Level 1 setups.',
+  },
+  {
+    question: 'Are electricity rates really that different by state?',
+    answer: 'Yes. As of 2026, US residential rates range from about $0.10/kWh (Washington, Louisiana) to $0.40+/kWh (Hawaii, California). For accurate cost in your state, check the per-city pages or look up your utility bill’s "delivery rate."',
+  },
+  {
+    question: 'Does the calculator account for time-of-use rates?',
+    answer: 'This calculator uses a flat rate. If your utility offers time-of-use (TOU) pricing with cheaper overnight rates, use the Home Charging Cost Calculator instead — it has dedicated peak/off-peak inputs.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        How much does it cost to charge your EV? Enter your battery size,
+        charge target, and electricity rate to get an instant estimate —
+        per session, per mile, and per full charge.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="presets">
+        <span class="presets-label">Try a preset:</span>
+        {presets.map((p) => (
+          <button
+            class="chip"
+            type="button"
+            data-preset
+            data-battery={p.battery}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="grid">
+        <div>
+          <label class="calc-label" for="battery">Battery size (kWh)</label>
+          <input class="calc-input" type="number" id="battery" min="10" max="300" step="0.5" value="75" />
+        </div>
+        <div>
+          <label class="calc-label" for="rate">Electricity rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="rate" min="0.01" max="1" step="0.01" value="0.16" />
+        </div>
+        <div>
+          <label class="calc-label" for="current">Current charge (%)</label>
+          <input class="calc-input" type="number" id="current" min="0" max="100" value="20" />
+        </div>
+        <div>
+          <label class="calc-label" for="target">Target charge (%)</label>
+          <input class="calc-input" type="number" id="target" min="0" max="100" value="80" />
+        </div>
+        <div>
+          <label class="calc-label" for="efficiency">Charging efficiency (%)</label>
+          <input class="calc-input" type="number" id="efficiency" min="70" max="100" value="90" />
+        </div>
+        <div>
+          <label class="calc-label" for="miperkwh">Vehicle efficiency (mi/kWh)</label>
+          <input class="calc-input" type="number" id="miperkwh" min="1" max="6" step="0.1" value="3.5" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">Cost to charge</p>
+            <p class="calc-result-headline" id="r-cost">$0.00</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Energy delivered:</span> <strong id="r-kwh">0 kWh</strong></p>
+            <p><span>Cost per mile:</span> <strong id="r-permile">$0.00</strong></p>
+            <p><span>Cost for full 0–100%:</span> <strong id="r-full">$0.00</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="ccc-after-result" />
+
+    <section class="prose">
+      <h2>How charging cost is calculated</h2>
+      <p>
+        The cost to charge an EV is the amount of energy you put into the
+        battery times the price you pay per kilowatt-hour, with a small
+        adjustment for the energy lost as heat during charging.
+      </p>
+      <p>
+        The formula is:
+        <code>cost = ((target % − current %) / 100) × battery kWh × rate / efficiency</code>
+      </p>
+      <p>
+        For a 75 kWh battery charged from 20% to 80% at $0.16/kWh and 90%
+        efficiency, that’s 0.6 × 75 × 0.16 / 0.9 = <strong>$8.00</strong>.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const battery = $('battery');
+  const rate = $('rate');
+  const current = $('current');
+  const target = $('target');
+  const efficiency = $('efficiency');
+  const miperkwh = $('miperkwh');
+
+  const fmt = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const fmtMile = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+
+  function recalc() {
+    const b = parseFloat(battery.value) || 0;
+    const r = parseFloat(rate.value) || 0;
+    const c = parseFloat(current.value) || 0;
+    const t = parseFloat(target.value) || 0;
+    const e = (parseFloat(efficiency.value) || 90) / 100;
+    const mpk = parseFloat(miperkwh.value) || 3.5;
+
+    const pct = Math.max(0, (t - c) / 100);
+    const kWh = pct * b;
+    const cost = (kWh * r) / e;
+    const fullCost = (b * r) / e;
+    const milesAdded = kWh * mpk;
+    const costPerMile = milesAdded > 0 ? cost / milesAdded : 0;
+
+    document.getElementById('r-cost')!.textContent = fmt(cost);
+    document.getElementById('r-kwh')!.textContent = kWh.toFixed(1) + ' kWh';
+    document.getElementById('r-permile')!.textContent = fmtMile(costPerMile);
+    document.getElementById('r-full')!.textContent = fmt(fullCost);
+  }
+
+  [battery, rate, current, target, efficiency, miperkwh].forEach((el) => {
+    el.addEventListener('input', recalc);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const b = parseFloat(btn.dataset.battery || '0');
+      if (b > 0) {
+        battery.value = String(b);
+        recalc();
+      }
+    });
+  });
+
+  recalc();
+</script>
+
+<style>
+  .page { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.1; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; }
+  .calc { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.75rem; padding: 1.5rem; }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1.25rem; }
+  .presets-label { font-size: 0.825rem; color: var(--color-muted); margin-right: 0.25rem; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem; }
+  .result-row { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap; }
+  .result-caption { margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--color-muted); }
+  .result-meta { font-size: 0.9rem; color: var(--color-ink-soft); text-align: right; }
+  .result-meta p { margin: 0.125rem 0; }
+  .result-meta span { color: var(--color-muted); }
+  .prose { margin-top: 2.5rem; }
+  .prose h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin: 2rem 0 0.75rem; }
+  .prose p, .prose details { margin: 0 0 0.75rem; }
+  .prose code { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.25rem; padding: 0.125rem 0.375rem; font-family: var(--font-mono); font-size: 0.875em; }
+  details { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 0.875rem 1rem; }
+  details summary { font-weight: 600; cursor: pointer; }
+  details p { margin: 0.625rem 0 0; color: var(--color-ink-soft); }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>

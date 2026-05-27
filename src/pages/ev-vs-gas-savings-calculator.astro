@@ -1,0 +1,193 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/ev-vs-gas-savings-calculator/';
+const title = 'EV vs Gas Savings Calculator';
+const description = 'Compare how much you save driving an EV vs a gas car. Calculate annual, 5-year, and 10-year savings based on your local rates.';
+
+const presets = [
+  { label: 'City driver (8K mi/yr)', miles: 8000 },
+  { label: 'Average (12K mi/yr)', miles: 12000 },
+  { label: 'High mileage (18K mi/yr)', miles: 18000 },
+  { label: 'Rideshare (30K mi/yr)', miles: 30000 },
+];
+
+const faqs = [
+  {
+    question: 'How much can you really save switching from gas to EV?',
+    answer: 'For an average US driver (12,000 miles/year, 25 MPG gas car, $3.45/gal gas, 3.5 mi/kWh EV, $0.16/kWh electricity), an EV saves about $1,108/year on fuel — roughly $11,080 over 10 years before accounting for maintenance savings, which typically add another $500/year.',
+  },
+  {
+    question: 'Does this include maintenance savings?',
+    answer: 'No — this calculator focuses on fuel costs only. EVs typically save another $400–700/year on maintenance vs comparable ICE vehicles because there are no oil changes, fewer brake replacements (regenerative braking), and no spark plugs, fuel filters, or timing belts.',
+  },
+  {
+    question: 'What about insurance — isn\'t it higher for EVs?',
+    answer: 'EV insurance averages 15–25% higher than ICE for comparable models, mostly because of expensive battery replacements after collisions. For a $1,500/year ICE policy, expect $1,725–1,875 for the EV equivalent. This typically erodes $200–400/year of the fuel savings.',
+  },
+  {
+    question: 'Why does the calculator show such big variation by state?',
+    answer: 'Electricity rates range from $0.10/kWh (Washington) to $0.40+/kWh (Hawaii). Gas prices range from $2.80/gal (Mississippi) to $5+/gal (California). A driver in cheap-electricity / expensive-gas states saves dramatically more than one in expensive-electricity / cheap-gas states.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        See exactly how much you save driving electric vs gas — using your
+        actual annual mileage and local electricity and gas rates.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="presets">
+        <span class="presets-label">Your driving:</span>
+        {presets.map((p) => (
+          <button class="chip" type="button" data-preset data-miles={p.miles}>
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="miles">Annual miles driven</label>
+          <input class="calc-input" type="number" id="miles" min="1000" max="100000" step="500" value="12000" />
+        </div>
+        <div>
+          <label class="calc-label" for="miperkwh">EV efficiency (mi/kWh)</label>
+          <input class="calc-input" type="number" id="miperkwh" min="1" max="6" step="0.1" value="3.5" />
+        </div>
+        <div>
+          <label class="calc-label" for="rate">Electricity rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="rate" min="0.01" max="1" step="0.01" value="0.16" />
+        </div>
+        <div>
+          <label class="calc-label" for="mpg">Gas car MPG</label>
+          <input class="calc-input" type="number" id="mpg" min="10" max="60" step="0.5" value="25" />
+        </div>
+        <div>
+          <label class="calc-label" for="gas">Gas price ($/gallon)</label>
+          <input class="calc-input" type="number" id="gas" min="1" max="10" step="0.05" value="3.45" />
+        </div>
+        <div>
+          <label class="calc-label" for="years">Years to project</label>
+          <input class="calc-input" type="number" id="years" min="1" max="30" value="10" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">Lifetime savings</p>
+            <p class="calc-result-headline" id="r-total">$0</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Annual EV cost:</span> <strong id="r-ev">$0</strong></p>
+            <p><span>Annual gas cost:</span> <strong id="r-gas">$0</strong></p>
+            <p><span>Annual savings:</span> <strong id="r-annual">$0</strong></p>
+            <p><span>Break-even time:</span> <strong id="r-break">—</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="evgas-after-result" />
+
+    <section class="prose">
+      <h2>How EV vs gas savings are calculated</h2>
+      <p>
+        The math is straightforward — compare the annual energy cost of
+        driving each car the same number of miles:
+      </p>
+      <p>
+        <code>EV annual cost = (miles / mi-per-kWh) × electricity rate</code><br>
+        <code>Gas annual cost = (miles / MPG) × gas price</code><br>
+        <code>Annual savings = gas cost − EV cost</code>
+      </p>
+      <p>
+        At national averages — 12,000 miles, 3.5 mi/kWh EV, $0.16/kWh,
+        25 MPG gas car, $3.45/gal — that's <strong>$549 EV cost vs $1,656
+        gas cost = $1,107 annual fuel savings</strong>.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const miles = $('miles');
+  const mpk = $('miperkwh');
+  const rate = $('rate');
+  const mpg = $('mpg');
+  const gas = $('gas');
+  const years = $('years');
+
+  const fmt = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  function recalc() {
+    const m = parseFloat(miles.value) || 0;
+    const mk = parseFloat(mpk.value) || 3.5;
+    const r = parseFloat(rate.value) || 0.16;
+    const mg = parseFloat(mpg.value) || 25;
+    const g = parseFloat(gas.value) || 3.45;
+    const y = parseFloat(years.value) || 10;
+
+    const evAnnual = (m / mk) * r;
+    const gasAnnual = (m / mg) * g;
+    const annualSavings = gasAnnual - evAnnual;
+    const totalSavings = annualSavings * y;
+
+    document.getElementById('r-total')!.textContent = fmt(totalSavings);
+    document.getElementById('r-ev')!.textContent = fmt(evAnnual);
+    document.getElementById('r-gas')!.textContent = fmt(gasAnnual);
+    document.getElementById('r-annual')!.textContent = fmt(annualSavings);
+
+    if (annualSavings > 0) {
+      const months = Math.round((10000 / annualSavings) * 12);
+      document.getElementById('r-break')!.textContent =
+        `${(months / 12).toFixed(1)} years to break even on $10K EV premium`;
+    } else {
+      document.getElementById('r-break')!.textContent = 'Gas car wins at these rates';
+    }
+  }
+
+  [miles, mpk, rate, mpg, gas, years].forEach((el) => el.addEventListener('input', recalc));
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const m = parseFloat(btn.dataset.miles || '0');
+      if (m > 0) { miles.value = String(m); recalc(); }
+    });
+  });
+  recalc();
+</script>

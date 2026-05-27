@@ -1,0 +1,48 @@
+---
+import Base from '@layouts/Base.astro';
+import { breadcrumbSchema } from '@lib/seo';
+
+const path = '/contact/';
+const title = 'Contact EV Calc Lab';
+const description = 'Get in touch with EV Calc Lab — corrections, data updates, business inquiries.';
+
+const schemas = [
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas} noAds={true}>
+  <article class="page">
+    <header class="page-head">
+      <h1>Contact</h1>
+    </header>
+
+    <section class="prose">
+      <p>
+        For corrections to vehicle specs, electricity rates, or any other
+        data on the site, email <a href="mailto:hello@evcalclab.com">hello@evcalclab.com</a>
+        with the specific page URL and the issue. We typically update
+        within 7 days.
+      </p>
+
+      <p>
+        For business inquiries — partnerships, data licensing, advertising
+        beyond standard AdSense — same address.
+      </p>
+
+      <p>
+        We don't have a contact form on purpose. Email keeps the
+        conversation cleaner and avoids spam.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 2rem; line-height: 1.1; }
+  .prose p { margin: 0 0 1rem; line-height: 1.65; color: var(--color-ink); }
+</style>

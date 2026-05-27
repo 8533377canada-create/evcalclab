@@ -1,0 +1,189 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/range-calculator/';
+const title = 'Real-World EV Range Calculator';
+const description = 'EPA range is optimistic. Calculate real-world EV range adjusted for temperature, highway speed, and AC use — the conditions that actually drain your battery.';
+
+const faqs = [
+  {
+    question: 'Why is my EV range lower than the EPA estimate?',
+    answer: 'EPA range tests are conducted at moderate temperatures (~75°F) with HVAC off and steady speeds. Real driving involves highway speeds (which cost ~20% range), cold weather (15–30% loss below freezing), cabin heating (5–15% loss), and HVAC (3–8% loss). Expect 70–90% of EPA range in typical conditions, and 50–70% in winter highway driving.',
+  },
+  {
+    question: 'How much does cold weather actually affect EV range?',
+    answer: 'Below freezing (32°F), expect about 15–30% less range than EPA. Below 20°F, losses jump to 30–40% because the battery itself becomes less efficient and the heater draws significant power. Heat pumps help — vehicles equipped with them lose about half as much range to cabin heating as resistive-heater vehicles.',
+  },
+  {
+    question: 'Does driving fast really kill range that much?',
+    answer: 'Yes. Aerodynamic drag scales with the square of speed, so going from 65 to 75 mph increases drag by 33% — and energy use rises with it. Most EVs lose 15–25% range going from 65 mph to 75 mph, and another 10–15% going to 80 mph. The most efficient highway speed for almost every EV is 55–60 mph.',
+  },
+  {
+    question: 'What about AC and heat?',
+    answer: 'Air conditioning typically draws 1–2 kW continuously, which is 3–8% of range on most EVs. Resistive cabin heat (older EVs, base Tesla Model 3) draws 3–7 kW and can cost 15–25% of range in winter. Heat pumps draw 1–3 kW and cost only 5–10%. Preheating while plugged in eliminates most of the heating range loss.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        EPA range is the best-case number. This calculator adjusts for the
+        real conditions that drain your battery: temperature, highway speed,
+        and cabin heating or cooling.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="battery">Battery size (kWh)</label>
+          <input class="calc-input" type="number" id="battery" min="10" max="300" step="0.5" value="75" />
+        </div>
+        <div>
+          <label class="calc-label" for="efficiency">Base efficiency (mi/kWh)</label>
+          <input class="calc-input" type="number" id="efficiency" min="1" max="6" step="0.1" value="3.5" />
+        </div>
+        <div>
+          <label class="calc-label" for="temp">Outside temperature (°F): <strong id="temp-val">70</strong></label>
+          <input class="calc-input" type="range" id="temp" min="-10" max="110" step="1" value="70" />
+        </div>
+        <div>
+          <label class="calc-label" for="speed">Highway speed (mph): <strong id="speed-val">65</strong></label>
+          <input class="calc-input" type="range" id="speed" min="35" max="90" step="1" value="65" />
+        </div>
+        <div>
+          <label class="calc-label" for="ac">Climate control</label>
+          <select class="calc-input" id="ac">
+            <option value="1.0">Off</option>
+            <option value="0.95">Moderate (AC or heat pump)</option>
+            <option value="0.88">Max (resistive heat or full AC)</option>
+          </select>
+        </div>
+        <div>
+          <label class="calc-label" for="rate">Electricity rate ($/kWh, for $/mile)</label>
+          <input class="calc-input" type="number" id="rate" min="0.01" max="1" step="0.01" value="0.16" />
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">Real-world range</p>
+            <p class="calc-result-headline" id="r-range">0 mi</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Ideal range (EPA-style):</span> <strong id="r-ideal">0 mi</strong></p>
+            <p><span>Range loss:</span> <strong id="r-loss">0%</strong></p>
+            <p><span>Cost per mile:</span> <strong id="r-permile">$0</strong></p>
+            <p><span>Miles per $1:</span> <strong id="r-perdollar">0</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="range-after-result" />
+
+    <section class="prose">
+      <h2>How real-world range is calculated</h2>
+      <p>
+        Base range is battery size times efficiency. The calculator then
+        applies three multipliers based on conditions:
+      </p>
+      <p>
+        <strong>Temperature:</strong> below 32°F × 0.70 — between 32–50°F ×
+        0.85 — between 50–80°F × 1.0 — above 80°F × 0.90.<br>
+        <strong>Speed:</strong> 65 mph or under × 1.0 — 66–75 mph × 0.85 —
+        76–85 mph × 0.75 — over 85 mph × 0.65.<br>
+        <strong>Climate:</strong> off × 1.0 — moderate × 0.95 — max × 0.88.
+      </p>
+      <p>
+        Example: A 75 kWh / 3.5 mi/kWh EV at 70°F, 65 mph, AC off gets
+        262 miles. At 25°F, 75 mph, full cabin heat:
+        262 × 0.70 × 0.85 × 0.88 = <strong>137 miles</strong> — almost half.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const battery = $('battery');
+  const efficiency = $('efficiency');
+  const temp = $('temp');
+  const speed = $('speed');
+  const ac = $('ac');
+  const rate = $('rate');
+  const tempVal = document.getElementById('temp-val')!;
+  const speedVal = document.getElementById('speed-val')!;
+
+  function tempFactor(t: number): number {
+    if (t < 32) return 0.70;
+    if (t < 50) return 0.85;
+    if (t <= 80) return 1.0;
+    return 0.90;
+  }
+
+  function speedFactor(s: number): number {
+    if (s <= 65) return 1.0;
+    if (s <= 75) return 0.85;
+    if (s <= 85) return 0.75;
+    return 0.65;
+  }
+
+  function recalc() {
+    const b = parseFloat(battery.value) || 0;
+    const e = parseFloat(efficiency.value) || 0;
+    const t = parseFloat(temp.value) || 70;
+    const s = parseFloat(speed.value) || 65;
+    const a = parseFloat(ac.value) || 1.0;
+    const r = parseFloat(rate.value) || 0.16;
+
+    tempVal.textContent = String(t);
+    speedVal.textContent = String(s);
+
+    const ideal = b * e;
+    const adjusted = ideal * tempFactor(t) * speedFactor(s) * a;
+    const loss = ideal > 0 ? (1 - adjusted / ideal) * 100 : 0;
+    const costPerMile = e > 0 ? r / e : 0;
+    const perDollar = costPerMile > 0 ? 1 / costPerMile : 0;
+
+    document.getElementById('r-range')!.textContent = Math.round(adjusted) + ' mi';
+    document.getElementById('r-ideal')!.textContent = Math.round(ideal) + ' mi';
+    document.getElementById('r-loss')!.textContent = loss.toFixed(0) + '%';
+    document.getElementById('r-permile')!.textContent =
+      costPerMile.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    document.getElementById('r-perdollar')!.textContent = perDollar.toFixed(1) + ' mi';
+  }
+
+  [battery, efficiency, temp, speed, ac, rate].forEach((el) => el.addEventListener('input', recalc));
+  recalc();
+</script>

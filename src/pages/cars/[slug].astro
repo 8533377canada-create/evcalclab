@@ -1,0 +1,283 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import {
+  evModels,
+  slugifyModel,
+  modelTitle,
+  findRelatedModels,
+  US_AVG_ELECTRICITY_RATE,
+  US_AVG_GAS_PRICE,
+  US_AVG_MPG,
+  US_AVG_ANNUAL_MILES,
+  DC_FAST_RATE,
+  formatMoney,
+  formatNumber,
+} from '@lib/data';
+import { canonical, articleSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+export async function getStaticPaths() {
+  return evModels.map((m) => ({
+    params: { slug: slugifyModel(m) },
+    props: { model: m },
+  }));
+}
+
+const { model } = Astro.props;
+const path = `/cars/${slugifyModel(model)}/`;
+const title = modelTitle(model);
+const fullTitle = `How much does it cost to charge a ${title}?`;
+const description = `Complete charging cost, range, and 5-year ownership numbers for the ${title}. Battery: ${model.battery_kwh} kWh. EPA range: ${model.epa_range_mi} mi.`;
+
+// Math
+const fullChargeKwh = model.battery_kwh;
+const fullChargeCostHome = (fullChargeKwh * US_AVG_ELECTRICITY_RATE) / 0.9;
+const fullChargeCostDC = (fullChargeKwh * DC_FAST_RATE) / 0.9;
+const costPerMile = US_AVG_ELECTRICITY_RATE / model.mi_per_kWh;
+const annualKwh = US_AVG_ANNUAL_MILES / model.mi_per_kWh;
+const annualCost = annualKwh * US_AVG_ELECTRICITY_RATE;
+const gasAnnualCost = (US_AVG_ANNUAL_MILES / US_AVG_MPG) * US_AVG_GAS_PRICE;
+const annualSavings = gasAnnualCost - annualCost;
+
+// Charging times (hours)
+const l1Hours = model.battery_kwh / 1.4 / 0.9;
+const l2Hours = model.battery_kwh / 7.2 / 0.9;
+const l2FastHours = model.battery_kwh / 11.5 / 0.9;
+const dcFastHours = (model.battery_kwh * 0.8) / Math.min(model.dc_fast_kw, 150) / 0.9;
+
+// Related
+const related = findRelatedModels(model, 4);
+
+// Sample state rates
+const stateRates = [
+  { state: 'California', rate: 0.325 },
+  { state: 'New York', rate: 0.299 },
+  { state: 'Texas', rate: 0.149 },
+  { state: 'Florida', rate: 0.158 },
+  { state: 'Washington', rate: 0.110 },
+];
+
+const faqs = [
+  {
+    question: `How much does it cost to fully charge a ${title}?`,
+    answer: `At US average residential electricity rate of $${US_AVG_ELECTRICITY_RATE.toFixed(2)}/kWh and 90% charging efficiency, a full charge of the ${model.battery_kwh} kWh battery costs about ${formatMoney(fullChargeCostHome)}. On a public DC fast charger at $${DC_FAST_RATE}/kWh, the same charge costs around ${formatMoney(fullChargeCostDC)}.`,
+  },
+  {
+    question: `How long does it take to charge a ${title}?`,
+    answer: `Charging the ${model.battery_kwh} kWh battery from 0 to 100% takes about ${l1Hours.toFixed(1)} hours on a Level 1 outlet (1.4 kW), ${l2Hours.toFixed(1)} hours on a Level 2 home charger (7.2 kW), and ${l2FastHours.toFixed(1)} hours on a fast Level 2 (11.5 kW). DC fast charging from 10% to 80% takes about ${(dcFastHours * 0.875).toFixed(2).replace('.', 'h ')}m using its peak ${model.dc_fast_kw} kW capability.`.replace(/(\d+)h (\d+)/, (_, h, d) => `${h}h ${Math.round(parseFloat('0.' + d) * 60)}m`),
+  },
+  {
+    question: `What's the real-world range of a ${title}?`,
+    answer: `EPA-rated range is ${model.epa_range_mi} miles at moderate temperatures and steady speeds. Expect about 70–90% of that in typical driving — roughly ${Math.round(model.epa_range_mi * 0.85)} miles. Winter highway driving below freezing drops range to around ${Math.round(model.epa_range_mi * 0.6)} miles. The Range Calculator can model your specific conditions.`,
+  },
+  {
+    question: `How much does a ${title} save vs a gas car each year?`,
+    answer: `At ${formatNumber(US_AVG_ANNUAL_MILES)} miles/year, the ${title} uses about ${formatNumber(annualKwh)} kWh of electricity costing ${formatMoney(annualCost)}/year — versus ${formatMoney(gasAnnualCost)}/year for an average 25 MPG gas car at $${US_AVG_GAS_PRICE}/gallon. That's ${formatMoney(annualSavings)}/year in fuel savings, or ${formatMoney(annualSavings * 5)} over 5 years.`,
+  },
+];
+
+const schemas = [
+  articleSchema({
+    title: fullTitle,
+    description,
+    url: canonical(path),
+  }),
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Electric Vehicles', url: '/cars/' },
+    { name: title, url: path },
+  ]),
+];
+---
+
+<Base title={fullTitle} description={description} path={path} schema={schemas}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">{model.make}</p>
+      <h1>{fullTitle}</h1>
+      <p class="lede">
+        Complete charging cost, range, and 5-year ownership numbers for the
+        {title}, calculated at US average rates.
+      </p>
+    </header>
+
+    <section class="spec-grid">
+      <div class="spec">
+        <p class="spec-label">Battery</p>
+        <p class="spec-value">{model.battery_kwh} <span>kWh</span></p>
+      </div>
+      <div class="spec">
+        <p class="spec-label">EPA range</p>
+        <p class="spec-value">{model.epa_range_mi} <span>mi</span></p>
+      </div>
+      <div class="spec">
+        <p class="spec-label">Efficiency</p>
+        <p class="spec-value">{model.mi_per_kWh} <span>mi/kWh</span></p>
+      </div>
+      <div class="spec">
+        <p class="spec-label">DC fast</p>
+        <p class="spec-value">{model.dc_fast_kw} <span>kW</span></p>
+      </div>
+      <div class="spec">
+        <p class="spec-label">AC home</p>
+        <p class="spec-value">{model.ac_kw} <span>kW</span></p>
+      </div>
+      <div class="spec">
+        <p class="spec-label">Base MSRP</p>
+        <p class="spec-value">{formatMoney(model.msrp_base, 0)}</p>
+      </div>
+    </section>
+
+    <section class="hero-stat">
+      <div>
+        <p class="caption">Cost to charge from 0–100% at home</p>
+        <p class="big">{formatMoney(fullChargeCostHome)}</p>
+        <p class="caption-sub">at US avg ${US_AVG_ELECTRICITY_RATE}/kWh • 90% efficiency</p>
+      </div>
+      <div>
+        <p class="caption">Cost to charge at DC fast</p>
+        <p class="big">{formatMoney(fullChargeCostDC)}</p>
+        <p class="caption-sub">at ${DC_FAST_RATE}/kWh public network avg</p>
+      </div>
+      <div>
+        <p class="caption">Cost per mile</p>
+        <p class="big">${costPerMile.toFixed(3)}</p>
+        <p class="caption-sub">electricity only, at home rate</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Charging time by charger level</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Charger</th><th>Power</th><th>0–100% time</th><th>Typical use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Level 1 (120V outlet)</td><td>1.4 kW</td><td>{l1Hours.toFixed(1)} hr</td><td>Standard wall socket</td></tr>
+            <tr><td>Level 2 home</td><td>7.2 kW</td><td>{l2Hours.toFixed(1)} hr</td><td>Most home installs</td></tr>
+            <tr><td>Level 2 fast</td><td>11.5 kW</td><td>{l2FastHours.toFixed(1)} hr</td><td>240V/50A circuit</td></tr>
+            <tr><td>DC Fast (10–80%)</td><td>{model.dc_fast_kw} kW</td><td>{Math.round(dcFastHours * 60)} min</td><td>Road trips, public</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cta-link">
+        <a href="/charging-time-calculator/">Run a custom charging-time scenario →</a>
+      </p>
+    </section>
+
+    <AdSlot slotId="car-detail-mid" />
+
+    <section class="block">
+      <h2>Cost to charge in your state</h2>
+      <p>Same {model.battery_kwh} kWh full charge, different state electricity rates:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>State</th><th>Rate</th><th>Full charge cost</th><th>Annual cost ({formatNumber(US_AVG_ANNUAL_MILES)} mi)</th></tr>
+          </thead>
+          <tbody>
+            {stateRates.map((s) => (
+              <tr>
+                <td>{s.state}</td>
+                <td>${s.rate.toFixed(3)}/kWh</td>
+                <td>{formatMoney((model.battery_kwh * s.rate) / 0.9)}</td>
+                <td>{formatMoney(annualKwh * s.rate)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="cta-link">
+        <a href="/cities/">Browse 550 city-specific cost pages →</a>
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Annual cost vs an average gas car</h2>
+      <p>
+        Driving {formatNumber(US_AVG_ANNUAL_MILES)} miles per year in a
+        {' '}{title} costs about <strong>{formatMoney(annualCost)}/year</strong> in
+        electricity — versus <strong>{formatMoney(gasAnnualCost)}/year</strong> for
+        an average 25 MPG gas car at ${US_AVG_GAS_PRICE}/gallon. That's
+        <strong> {formatMoney(annualSavings)}/year in fuel savings</strong>, or
+        {' '}{formatMoney(annualSavings * 5)} over 5 years.
+      </p>
+      <p class="cta-link">
+        <a href="/ev-vs-gas-savings-calculator/">Calculate your exact savings →</a>
+      </p>
+    </section>
+
+    <section class="block">
+      <h2>Similar EVs</h2>
+      <div class="related">
+        {related.map((m) => (
+          <a href={`/cars/${slugifyModel(m)}/`} class="related-card">
+            <p class="related-make">{m.make}</p>
+            <p class="related-model">{m.model} {m.trim}</p>
+            <p class="related-meta">{m.battery_kwh} kWh • {m.epa_range_mi} mi range</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="block prose">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.15; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; }
+
+  .spec-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-bottom: 2rem; }
+  .spec { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 0.75rem 0.625rem; }
+  .spec-label { margin: 0 0 0.25rem; font-size: 0.7rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .spec-value { margin: 0; font-size: 1.125rem; font-weight: 700; color: var(--color-ink); letter-spacing: -0.01em; }
+  .spec-value span { font-size: 0.75rem; font-weight: 500; color: var(--color-muted); margin-left: 0.125rem; }
+
+  .hero-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2rem; }
+  .hero-stat > div { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.625rem; padding: 1.125rem; }
+  .hero-stat .caption { margin: 0; font-size: 0.8rem; color: var(--color-muted); font-weight: 500; }
+  .hero-stat .big { margin: 0.25rem 0 0.25rem; font-size: 1.875rem; font-weight: 700; color: var(--color-brand); letter-spacing: -0.02em; line-height: 1; }
+  .hero-stat .caption-sub { margin: 0; font-size: 0.75rem; color: var(--color-muted); }
+
+  .block { margin: 2.5rem 0; }
+  .block h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+  .block p { margin: 0 0 0.75rem; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+  th, td { padding: 0.625rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-line); }
+  th { background: var(--color-paper-soft); font-weight: 600; font-size: 0.825rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); }
+
+  .cta-link { font-size: 0.925rem; }
+
+  .related { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; }
+  .related-card { display: block; padding: 0.875rem; background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; color: var(--color-ink); }
+  .related-card:hover { border-color: var(--color-brand); text-decoration: none; }
+  .related-make { margin: 0 0 0.125rem; font-size: 0.75rem; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .related-model { margin: 0 0 0.25rem; font-size: 0.95rem; font-weight: 600; }
+  .related-meta { margin: 0; font-size: 0.8rem; color: var(--color-muted); }
+
+  .prose details { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 0.875rem 1rem; margin-bottom: 0.5rem; }
+  .prose details summary { font-weight: 600; cursor: pointer; }
+  .prose details p { margin: 0.625rem 0 0; color: var(--color-ink-soft); }
+
+  @media (max-width: 768px) {
+    .spec-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-stat { grid-template-columns: 1fr; }
+    .related { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

@@ -1,0 +1,4642 @@
+[
+  {
+    "city": "New York",
+    "state": "NY",
+    "population": 8335897,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Los Angeles",
+    "state": "CA",
+    "population": 3822238,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Chicago",
+    "state": "IL",
+    "population": 2665039,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Houston",
+    "state": "TX",
+    "population": 2302878,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Phoenix",
+    "state": "AZ",
+    "population": 1644409,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Philadelphia",
+    "state": "PA",
+    "population": 1567258,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "San Antonio",
+    "state": "TX",
+    "population": 1472909,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "San Diego",
+    "state": "CA",
+    "population": 1381162,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Dallas",
+    "state": "TX",
+    "population": 1304379,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Austin",
+    "state": "TX",
+    "population": 974447,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "San Jose",
+    "state": "CA",
+    "population": 971233,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Seattle",
+    "state": "WA",
+    "population": 749256,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Denver",
+    "state": "CO",
+    "population": 713252,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Boston",
+    "state": "MA",
+    "population": 650790,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Miami",
+    "state": "FL",
+    "population": 449514,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Atlanta",
+    "state": "GA",
+    "population": 499127,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Detroit",
+    "state": "MI",
+    "population": 639111,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Minneapolis",
+    "state": "MN",
+    "population": 425115,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Portland",
+    "state": "OR",
+    "population": 635067,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Las Vegas",
+    "state": "NV",
+    "population": 656274,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Montgomery",
+    "state": "AL",
+    "population": 150000,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Juneau",
+    "state": "AK",
+    "population": 150000,
+    "electricity_rate": 0.252,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Little Rock",
+    "state": "AR",
+    "population": 150000,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Sacramento",
+    "state": "CA",
+    "population": 150000,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Hartford",
+    "state": "CT",
+    "population": 150000,
+    "electricity_rate": 0.295,
+    "gas_price": 3.6,
+    "country": "US"
+  },
+  {
+    "city": "Dover",
+    "state": "DE",
+    "population": 150000,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Tallahassee",
+    "state": "FL",
+    "population": 150000,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Honolulu",
+    "state": "HI",
+    "population": 150000,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Boise",
+    "state": "ID",
+    "population": 150000,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Springfield",
+    "state": "IL",
+    "population": 150000,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Indianapolis",
+    "state": "IN",
+    "population": 150000,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Des Moines",
+    "state": "IA",
+    "population": 150000,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Topeka",
+    "state": "KS",
+    "population": 150000,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Frankfort",
+    "state": "KY",
+    "population": 150000,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Baton Rouge",
+    "state": "LA",
+    "population": 150000,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Augusta",
+    "state": "ME",
+    "population": 150000,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Annapolis",
+    "state": "MD",
+    "population": 150000,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Lansing",
+    "state": "MI",
+    "population": 150000,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Saint Paul",
+    "state": "MN",
+    "population": 150000,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Jackson",
+    "state": "MS",
+    "population": 150000,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson City",
+    "state": "MO",
+    "population": 150000,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Helena",
+    "state": "MT",
+    "population": 150000,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Lincoln",
+    "state": "NE",
+    "population": 150000,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Carson City",
+    "state": "NV",
+    "population": 150000,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Concord",
+    "state": "NH",
+    "population": 150000,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Trenton",
+    "state": "NJ",
+    "population": 150000,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Santa Fe",
+    "state": "NM",
+    "population": 150000,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Albany",
+    "state": "NY",
+    "population": 150000,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Raleigh",
+    "state": "NC",
+    "population": 150000,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Bismarck",
+    "state": "ND",
+    "population": 150000,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Columbus",
+    "state": "OH",
+    "population": 150000,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oklahoma City",
+    "state": "OK",
+    "population": 150000,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Salem",
+    "state": "OR",
+    "population": 150000,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Harrisburg",
+    "state": "PA",
+    "population": 150000,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Providence",
+    "state": "RI",
+    "population": 150000,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Columbia",
+    "state": "SC",
+    "population": 150000,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Pierre",
+    "state": "SD",
+    "population": 150000,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Nashville",
+    "state": "TN",
+    "population": 150000,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Salt Lake City",
+    "state": "UT",
+    "population": 150000,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Montpelier",
+    "state": "VT",
+    "population": 150000,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Richmond",
+    "state": "VA",
+    "population": 150000,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Olympia",
+    "state": "WA",
+    "population": 150000,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Charleston",
+    "state": "WV",
+    "population": 150000,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Madison",
+    "state": "WI",
+    "population": 150000,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cheyenne",
+    "state": "WY",
+    "population": 150000,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "NC",
+    "population": 229023,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Maple burg",
+    "state": "OH",
+    "population": 119532,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "OH",
+    "population": 42003,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "MD",
+    "population": 234701,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Maple Heights",
+    "state": "TN",
+    "population": 213992,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "VA",
+    "population": 168878,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "VA",
+    "population": 119144,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Pine Hills",
+    "state": "WY",
+    "population": 169212,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Valley",
+    "state": "OK",
+    "population": 58227,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "CO",
+    "population": 186043,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak Springs",
+    "state": "NC",
+    "population": 55775,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Pine Springs",
+    "state": "WI",
+    "population": 33453,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "TN",
+    "population": 153543,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson ville",
+    "state": "OR",
+    "population": 63747,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "NH",
+    "population": 128025,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "River Valley",
+    "state": "AR",
+    "population": 152279,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "GA",
+    "population": 111122,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Valley",
+    "state": "VA",
+    "population": 170502,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "OK",
+    "population": 238830,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Pine Heights",
+    "state": "TN",
+    "population": 83593,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "GA",
+    "population": 109417,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "River burg",
+    "state": "WY",
+    "population": 236593,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton City",
+    "state": "AL",
+    "population": 147767,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "NE",
+    "population": 88456,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "FL",
+    "population": 27356,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "FL",
+    "population": 153715,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "NM",
+    "population": 224742,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "MI",
+    "population": 179211,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Springs",
+    "state": "GA",
+    "population": 97242,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "WY",
+    "population": 245333,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Heights",
+    "state": "SD",
+    "population": 136901,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Grand town",
+    "state": "SD",
+    "population": 145154,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "MD",
+    "population": 192537,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "WA",
+    "population": 108757,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "SD",
+    "population": 139702,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "OR",
+    "population": 76692,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Cedar burg",
+    "state": "NY",
+    "population": 192716,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "IL",
+    "population": 65421,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "MD",
+    "population": 248562,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "AL",
+    "population": 36356,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "PA",
+    "population": 66450,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "WA",
+    "population": 199608,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "OR",
+    "population": 122886,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand burg",
+    "state": "IA",
+    "population": 55424,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "SC",
+    "population": 58167,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Valley",
+    "state": "WA",
+    "population": 222007,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "WV",
+    "population": 178481,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "VA",
+    "population": 191245,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Heights",
+    "state": "MT",
+    "population": 88921,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "MT",
+    "population": 49028,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "MD",
+    "population": 110827,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "IA",
+    "population": 153159,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Oak burg",
+    "state": "WA",
+    "population": 96109,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "River burg",
+    "state": "AZ",
+    "population": 53481,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "NV",
+    "population": 193890,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Franklin burg",
+    "state": "OH",
+    "population": 99908,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "PA",
+    "population": 123417,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "River Hills",
+    "state": "NH",
+    "population": 237540,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Maple burg",
+    "state": "WY",
+    "population": 148559,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "WI",
+    "population": 30427,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Valley",
+    "state": "AL",
+    "population": 246380,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Maple Valley",
+    "state": "WA",
+    "population": 174024,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "NC",
+    "population": 248022,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "IA",
+    "population": 63692,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "HI",
+    "population": 243577,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "WA",
+    "population": 242523,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Valley",
+    "state": "NY",
+    "population": 230145,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Franklin City",
+    "state": "NC",
+    "population": 42034,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "WV",
+    "population": 83613,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "VA",
+    "population": 159737,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "GA",
+    "population": 200405,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "WY",
+    "population": 141299,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson town",
+    "state": "LA",
+    "population": 86266,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "FL",
+    "population": 248121,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "NV",
+    "population": 216531,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "CA",
+    "population": 144027,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "WV",
+    "population": 180373,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "ME",
+    "population": 134197,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Grand Heights",
+    "state": "SC",
+    "population": 93580,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand town",
+    "state": "TX",
+    "population": 231392,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Maple ville",
+    "state": "MA",
+    "population": 72439,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "MN",
+    "population": 196968,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "WI",
+    "population": 215952,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "VT",
+    "population": 89975,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak Hills",
+    "state": "IA",
+    "population": 162095,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "OR",
+    "population": 150403,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Springs",
+    "state": "RI",
+    "population": 151459,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "CA",
+    "population": 124890,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "CT",
+    "population": 32979,
+    "electricity_rate": 0.295,
+    "gas_price": 3.6,
+    "country": "US"
+  },
+  {
+    "city": "Cedar town",
+    "state": "MD",
+    "population": 194406,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "River Hills",
+    "state": "ME",
+    "population": 169020,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Springs",
+    "state": "ID",
+    "population": 244796,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "NE",
+    "population": 189393,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "OH",
+    "population": 184974,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "River City",
+    "state": "KY",
+    "population": 191061,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "AZ",
+    "population": 101277,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Cedar town",
+    "state": "NE",
+    "population": 218110,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington Heights",
+    "state": "MA",
+    "population": 221541,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "NY",
+    "population": 229025,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "WY",
+    "population": 95000,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Valley",
+    "state": "CA",
+    "population": 121304,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Clinton City",
+    "state": "AR",
+    "population": 159109,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Pine ville",
+    "state": "NY",
+    "population": 51971,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Pine Springs",
+    "state": "MS",
+    "population": 37182,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Pine Valley",
+    "state": "CT",
+    "population": 202024,
+    "electricity_rate": 0.295,
+    "gas_price": 3.6,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson City",
+    "state": "ID",
+    "population": 90105,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Franklin burg",
+    "state": "WA",
+    "population": 123614,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "NM",
+    "population": 156004,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "MS",
+    "population": 192951,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Grand Heights",
+    "state": "MT",
+    "population": 200695,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "IA",
+    "population": 212595,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Grand Heights",
+    "state": "MA",
+    "population": 151685,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson City",
+    "state": "NE",
+    "population": 161808,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "NE",
+    "population": 27891,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Springs",
+    "state": "MO",
+    "population": 246532,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Pine burg",
+    "state": "NV",
+    "population": 229328,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Maple Springs",
+    "state": "NE",
+    "population": 127989,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "AR",
+    "population": 147149,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Springs",
+    "state": "WA",
+    "population": 71411,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "MI",
+    "population": 58467,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Maple burg",
+    "state": "MD",
+    "population": 143254,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "HI",
+    "population": 78744,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "AZ",
+    "population": 83908,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "MI",
+    "population": 182549,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Grand burg",
+    "state": "OK",
+    "population": 151856,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Maple ville",
+    "state": "LA",
+    "population": 108829,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "ND",
+    "population": 100434,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Washington burg",
+    "state": "GA",
+    "population": 156703,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar City",
+    "state": "OR",
+    "population": 214816,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "MA",
+    "population": 55625,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "CA",
+    "population": 218671,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "GA",
+    "population": 214108,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "LA",
+    "population": 180706,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "DE",
+    "population": 173565,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "NH",
+    "population": 206281,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "AR",
+    "population": 57938,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "NY",
+    "population": 189476,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "IA",
+    "population": 66934,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "NE",
+    "population": 194328,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "NC",
+    "population": 234090,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Valley",
+    "state": "MO",
+    "population": 105148,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "OK",
+    "population": 213561,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "ME",
+    "population": 150439,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "IN",
+    "population": 231313,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Valley",
+    "state": "MA",
+    "population": 97367,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "GA",
+    "population": 138910,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin City",
+    "state": "CA",
+    "population": 119865,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Franklin town",
+    "state": "WY",
+    "population": 83430,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Grand burg",
+    "state": "TX",
+    "population": 102536,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "NM",
+    "population": 54308,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "HI",
+    "population": 107663,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "VT",
+    "population": 85989,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "WY",
+    "population": 235103,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "MO",
+    "population": 225269,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Maple ville",
+    "state": "MD",
+    "population": 110044,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Hills",
+    "state": "MD",
+    "population": 151628,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "NM",
+    "population": 202318,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "OR",
+    "population": 35423,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Maple Springs",
+    "state": "NH",
+    "population": 107393,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "VA",
+    "population": 126711,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Grand burg",
+    "state": "MS",
+    "population": 248345,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "LA",
+    "population": 180291,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "AK",
+    "population": 147428,
+    "electricity_rate": 0.252,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "FL",
+    "population": 91626,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "RI",
+    "population": 101919,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Grand Heights",
+    "state": "WV",
+    "population": 239265,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "WI",
+    "population": 79006,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar town",
+    "state": "IN",
+    "population": 186582,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "OK",
+    "population": 159245,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Maple Heights",
+    "state": "MS",
+    "population": 95422,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Grand Heights",
+    "state": "OK",
+    "population": 158199,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "CA",
+    "population": 218201,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "MN",
+    "population": 227427,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "WA",
+    "population": 144794,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple City",
+    "state": "NM",
+    "population": 226622,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "AZ",
+    "population": 36999,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "ID",
+    "population": 234524,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "MN",
+    "population": 169527,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "SC",
+    "population": 131417,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple Valley",
+    "state": "WV",
+    "population": 208486,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Pine Valley",
+    "state": "MT",
+    "population": 92196,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "IN",
+    "population": 246733,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Maple Valley",
+    "state": "DE",
+    "population": 133209,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Franklin town",
+    "state": "OR",
+    "population": 68116,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "CT",
+    "population": 56246,
+    "electricity_rate": 0.295,
+    "gas_price": 3.6,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "KY",
+    "population": 197197,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "IL",
+    "population": 34124,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "NM",
+    "population": 71449,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar burg",
+    "state": "WI",
+    "population": 162873,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Pine ville",
+    "state": "MD",
+    "population": 55814,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Franklin City",
+    "state": "WY",
+    "population": 176489,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "River ville",
+    "state": "SC",
+    "population": 245902,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson ville",
+    "state": "SC",
+    "population": 203196,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Pine Valley",
+    "state": "TX",
+    "population": 27223,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "DE",
+    "population": 172796,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Washington Heights",
+    "state": "PA",
+    "population": 209787,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "NJ",
+    "population": 107470,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "TX",
+    "population": 110948,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Pine Heights",
+    "state": "MA",
+    "population": 89005,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "NE",
+    "population": 249535,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "TN",
+    "population": 119898,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Pine Valley",
+    "state": "NJ",
+    "population": 78373,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "NY",
+    "population": 148775,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Maple Heights",
+    "state": "DE",
+    "population": 43757,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson town",
+    "state": "NV",
+    "population": 86304,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "NV",
+    "population": 165545,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "LA",
+    "population": 169171,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "River Hills",
+    "state": "WV",
+    "population": 140763,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson town",
+    "state": "TX",
+    "population": 70492,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "MD",
+    "population": 202888,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "River ville",
+    "state": "RI",
+    "population": 234007,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "DE",
+    "population": 192492,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "River town",
+    "state": "WA",
+    "population": 130714,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "RI",
+    "population": 233699,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "IA",
+    "population": 213117,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Heights",
+    "state": "ID",
+    "population": 183190,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "LA",
+    "population": 167790,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Maple burg",
+    "state": "DE",
+    "population": 35892,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Valley",
+    "state": "MS",
+    "population": 235411,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson ville",
+    "state": "OH",
+    "population": 190218,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak Hills",
+    "state": "AL",
+    "population": 82113,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Pine Hills",
+    "state": "IA",
+    "population": 112948,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "DE",
+    "population": 34300,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "NM",
+    "population": 34668,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Pine Heights",
+    "state": "NM",
+    "population": 171558,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin town",
+    "state": "RI",
+    "population": 73222,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Washington burg",
+    "state": "IA",
+    "population": 64293,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Heights",
+    "state": "UT",
+    "population": 153185,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Hills",
+    "state": "UT",
+    "population": 205877,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "NM",
+    "population": 199244,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Springs",
+    "state": "AR",
+    "population": 153114,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "UT",
+    "population": 227428,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "NC",
+    "population": 70675,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "River burg",
+    "state": "CO",
+    "population": 202463,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Maple ville",
+    "state": "OK",
+    "population": 88256,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Springs",
+    "state": "NV",
+    "population": 58513,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "AR",
+    "population": 41538,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "OR",
+    "population": 63448,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "FL",
+    "population": 94065,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "NC",
+    "population": 60409,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Washington burg",
+    "state": "MA",
+    "population": 153165,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "GA",
+    "population": 223169,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "ND",
+    "population": 173972,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Valley",
+    "state": "FL",
+    "population": 209064,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "IN",
+    "population": 40929,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "AZ",
+    "population": 105273,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Hills",
+    "state": "MT",
+    "population": 95434,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "IN",
+    "population": 86067,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "NH",
+    "population": 133074,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson town",
+    "state": "MI",
+    "population": 242016,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "PA",
+    "population": 121972,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Maple Heights",
+    "state": "HI",
+    "population": 246670,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Heights",
+    "state": "AR",
+    "population": 229437,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "KS",
+    "population": 62693,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Springs",
+    "state": "MA",
+    "population": 50971,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "MO",
+    "population": 116444,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Pine Springs",
+    "state": "UT",
+    "population": 203826,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington Heights",
+    "state": "DE",
+    "population": 247086,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "SC",
+    "population": 104439,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Cedar City",
+    "state": "TN",
+    "population": 129990,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "NM",
+    "population": 56785,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "CA",
+    "population": 115087,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Springs",
+    "state": "SD",
+    "population": 88366,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "ID",
+    "population": 63993,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "NE",
+    "population": 50089,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "IL",
+    "population": 183454,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Heights",
+    "state": "KY",
+    "population": 231944,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "CA",
+    "population": 208824,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "IL",
+    "population": 41875,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "DE",
+    "population": 94041,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Pine Valley",
+    "state": "SD",
+    "population": 135687,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "NJ",
+    "population": 132692,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "AL",
+    "population": 188099,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "NJ",
+    "population": 171353,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "River ville",
+    "state": "MD",
+    "population": 166464,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "NV",
+    "population": 146977,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "RI",
+    "population": 53696,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "CO",
+    "population": 44132,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "WY",
+    "population": 189513,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Springs",
+    "state": "NY",
+    "population": 51885,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "CO",
+    "population": 145923,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar town",
+    "state": "IA",
+    "population": 51453,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "VA",
+    "population": 46974,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Franklin burg",
+    "state": "KS",
+    "population": 55192,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "River town",
+    "state": "NJ",
+    "population": 233639,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "MO",
+    "population": 129186,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Washington burg",
+    "state": "HI",
+    "population": 70751,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Pine ville",
+    "state": "TX",
+    "population": 169680,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Washington burg",
+    "state": "ND",
+    "population": 56107,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Valley",
+    "state": "WA",
+    "population": 89286,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Pine Hills",
+    "state": "IL",
+    "population": 46175,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "CO",
+    "population": 101198,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "CA",
+    "population": 50937,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Washington Heights",
+    "state": "IN",
+    "population": 137582,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Heights",
+    "state": "KS",
+    "population": 187319,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "River Hills",
+    "state": "AK",
+    "population": 147774,
+    "electricity_rate": 0.252,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand ville",
+    "state": "NH",
+    "population": 152142,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Oak Springs",
+    "state": "MS",
+    "population": 156633,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "MS",
+    "population": 151191,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Maple Springs",
+    "state": "MT",
+    "population": 171407,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "FL",
+    "population": 199421,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "SD",
+    "population": 158632,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "NH",
+    "population": 232768,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "MS",
+    "population": 182662,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "WY",
+    "population": 138727,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Maple City",
+    "state": "IN",
+    "population": 242504,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "WV",
+    "population": 111007,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Maple ville",
+    "state": "WY",
+    "population": 48153,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "MO",
+    "population": 122814,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "CT",
+    "population": 229172,
+    "electricity_rate": 0.295,
+    "gas_price": 3.6,
+    "country": "US"
+  },
+  {
+    "city": "Pine City",
+    "state": "MS",
+    "population": 199521,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "WY",
+    "population": 75930,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Pine City",
+    "state": "WA",
+    "population": 199608,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "VT",
+    "population": 194093,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Hills",
+    "state": "LA",
+    "population": 76283,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Valley",
+    "state": "ME",
+    "population": 167232,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "CA",
+    "population": 35185,
+    "electricity_rate": 0.325,
+    "gas_price": 4.85,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "VT",
+    "population": 166461,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak burg",
+    "state": "ND",
+    "population": 174302,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "IA",
+    "population": 246635,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "NV",
+    "population": 233024,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand City",
+    "state": "SD",
+    "population": 113348,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Pine Valley",
+    "state": "ID",
+    "population": 97546,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Valley",
+    "state": "OH",
+    "population": 102489,
+    "electricity_rate": 0.165,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Pine burg",
+    "state": "GA",
+    "population": 229888,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin burg",
+    "state": "AR",
+    "population": 149274,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "IL",
+    "population": 204571,
+    "electricity_rate": 0.182,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Springs",
+    "state": "ID",
+    "population": 211504,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Pine City",
+    "state": "LA",
+    "population": 42946,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Heights",
+    "state": "DE",
+    "population": 226632,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "MN",
+    "population": 236829,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "WI",
+    "population": 193642,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "GA",
+    "population": 185340,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "ID",
+    "population": 119804,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "AL",
+    "population": 102343,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "KY",
+    "population": 212710,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak Springs",
+    "state": "NJ",
+    "population": 52410,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak Springs",
+    "state": "IA",
+    "population": 214192,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "MI",
+    "population": 60031,
+    "electricity_rate": 0.192,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "River Hills",
+    "state": "TN",
+    "population": 70881,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "SC",
+    "population": 193903,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "OR",
+    "population": 78578,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand burg",
+    "state": "NE",
+    "population": 99301,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Valley",
+    "state": "LA",
+    "population": 95841,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Maple City",
+    "state": "MN",
+    "population": 189588,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "VT",
+    "population": 210891,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "River burg",
+    "state": "KS",
+    "population": 118937,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak Hills",
+    "state": "PA",
+    "population": 121211,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Springs",
+    "state": "MO",
+    "population": 25004,
+    "electricity_rate": 0.145,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Grand Valley",
+    "state": "DE",
+    "population": 234170,
+    "electricity_rate": 0.168,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Cedar town",
+    "state": "GA",
+    "population": 43051,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "IA",
+    "population": 190552,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "WA",
+    "population": 166413,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "CO",
+    "population": 132616,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington Valley",
+    "state": "ME",
+    "population": 139320,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "MN",
+    "population": 154607,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "River burg",
+    "state": "NV",
+    "population": 170536,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "River Valley",
+    "state": "VA",
+    "population": 194271,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Pine burg",
+    "state": "WY",
+    "population": 247185,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar burg",
+    "state": "SD",
+    "population": 164494,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Hills",
+    "state": "WY",
+    "population": 239505,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson town",
+    "state": "KY",
+    "population": 84613,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple City",
+    "state": "TX",
+    "population": 221227,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "LA",
+    "population": 129729,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "VT",
+    "population": 79221,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "NV",
+    "population": 231653,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Maple Heights",
+    "state": "MA",
+    "population": 199642,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Grand ville",
+    "state": "WV",
+    "population": 91195,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "RI",
+    "population": 202064,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Pine Heights",
+    "state": "GA",
+    "population": 108022,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "SD",
+    "population": 71909,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "NE",
+    "population": 196360,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "AR",
+    "population": 228827,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Maple City",
+    "state": "NH",
+    "population": 195632,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Oak Hills",
+    "state": "MS",
+    "population": 148225,
+    "electricity_rate": 0.142,
+    "gas_price": 3.0,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "ME",
+    "population": 181161,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Washington Heights",
+    "state": "WI",
+    "population": 189492,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "WI",
+    "population": 97177,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak Heights",
+    "state": "ME",
+    "population": 151822,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "VA",
+    "population": 56123,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "IN",
+    "population": 73302,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "PA",
+    "population": 236497,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "NV",
+    "population": 53227,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "SC",
+    "population": 190707,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "WA",
+    "population": 90969,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak burg",
+    "state": "OR",
+    "population": 100959,
+    "electricity_rate": 0.145,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "AL",
+    "population": 57679,
+    "electricity_rate": 0.155,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "HI",
+    "population": 123758,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Cedar ville",
+    "state": "ME",
+    "population": 75079,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Heights",
+    "state": "TN",
+    "population": 223294,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Springs",
+    "state": "NV",
+    "population": 106156,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Maple Valley",
+    "state": "MN",
+    "population": 134692,
+    "electricity_rate": 0.165,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "CO",
+    "population": 236062,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "TN",
+    "population": 109106,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "NH",
+    "population": 145742,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Pine burg",
+    "state": "IA",
+    "population": 228781,
+    "electricity_rate": 0.148,
+    "gas_price": 3.2,
+    "country": "US"
+  },
+  {
+    "city": "Cedar City",
+    "state": "SC",
+    "population": 188020,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Valley",
+    "state": "WI",
+    "population": 199114,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar town",
+    "state": "CO",
+    "population": 128558,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "RI",
+    "population": 149030,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson City",
+    "state": "SC",
+    "population": 172427,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "River City",
+    "state": "NV",
+    "population": 153498,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Pine City",
+    "state": "UT",
+    "population": 113103,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "ID",
+    "population": 235027,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "ND",
+    "population": 62115,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Grand Springs",
+    "state": "WY",
+    "population": 105441,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "NJ",
+    "population": 63275,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Franklin town",
+    "state": "KY",
+    "population": 180929,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Heights",
+    "state": "MA",
+    "population": 192892,
+    "electricity_rate": 0.289,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "River town",
+    "state": "MD",
+    "population": 94338,
+    "electricity_rate": 0.179,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Franklin town",
+    "state": "GA",
+    "population": 110675,
+    "electricity_rate": 0.149,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Heights",
+    "state": "WA",
+    "population": 123644,
+    "electricity_rate": 0.125,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Springs",
+    "state": "CO",
+    "population": 209165,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "HI",
+    "population": 223480,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Clinton burg",
+    "state": "HI",
+    "population": 149625,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "NV",
+    "population": 192374,
+    "electricity_rate": 0.169,
+    "gas_price": 3.95,
+    "country": "US"
+  },
+  {
+    "city": "Oak Springs",
+    "state": "SD",
+    "population": 211539,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Maple Valley",
+    "state": "UT",
+    "population": 43734,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "River Heights",
+    "state": "NM",
+    "population": 229817,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "FL",
+    "population": 228097,
+    "electricity_rate": 0.162,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Heights",
+    "state": "MT",
+    "population": 131593,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Maple Hills",
+    "state": "WY",
+    "population": 85850,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "PA",
+    "population": 159415,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "NJ",
+    "population": 86648,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "CO",
+    "population": 126035,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "KS",
+    "population": 151078,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Maple town",
+    "state": "AZ",
+    "population": 43233,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson Valley",
+    "state": "ME",
+    "population": 49218,
+    "electricity_rate": 0.235,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "VA",
+    "population": 31305,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson ville",
+    "state": "RI",
+    "population": 133327,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Pine Springs",
+    "state": "HI",
+    "population": 114106,
+    "electricity_rate": 0.445,
+    "gas_price": 4.9,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "NJ",
+    "population": 122616,
+    "electricity_rate": 0.198,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Oak City",
+    "state": "VA",
+    "population": 67907,
+    "electricity_rate": 0.159,
+    "gas_price": 3.3,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "WY",
+    "population": 176295,
+    "electricity_rate": 0.128,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Pine ville",
+    "state": "RI",
+    "population": 94391,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "IN",
+    "population": 143335,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "KS",
+    "population": 150559,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "WI",
+    "population": 208331,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "UT",
+    "population": 40960,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "NY",
+    "population": 41421,
+    "electricity_rate": 0.299,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "OK",
+    "population": 30037,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Franklin burg",
+    "state": "ID",
+    "population": 236441,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Oak Valley",
+    "state": "UT",
+    "population": 188264,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Grand Hills",
+    "state": "IN",
+    "population": 218846,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "AR",
+    "population": 191300,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Oak ville",
+    "state": "SC",
+    "population": 245500,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Hills",
+    "state": "AZ",
+    "population": 177254,
+    "electricity_rate": 0.158,
+    "gas_price": 3.65,
+    "country": "US"
+  },
+  {
+    "city": "River Valley",
+    "state": "NE",
+    "population": 222900,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "AR",
+    "population": 101362,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Valley",
+    "state": "SD",
+    "population": 118326,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Washington Springs",
+    "state": "UT",
+    "population": 145424,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Clinton ville",
+    "state": "UT",
+    "population": 110392,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson City",
+    "state": "TX",
+    "population": 55916,
+    "electricity_rate": 0.148,
+    "gas_price": 3.1,
+    "country": "US"
+  },
+  {
+    "city": "Clinton Springs",
+    "state": "TN",
+    "population": 67447,
+    "electricity_rate": 0.145,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "AK",
+    "population": 194946,
+    "electricity_rate": 0.252,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Oak town",
+    "state": "PA",
+    "population": 150709,
+    "electricity_rate": 0.195,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Cedar burg",
+    "state": "CO",
+    "population": 95333,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Springs",
+    "state": "UT",
+    "population": 229160,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "SC",
+    "population": 133350,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "NH",
+    "population": 232257,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson ville",
+    "state": "WI",
+    "population": 216640,
+    "electricity_rate": 0.179,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Maple Springs",
+    "state": "IN",
+    "population": 246972,
+    "electricity_rate": 0.169,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Springs",
+    "state": "UT",
+    "population": 196431,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington town",
+    "state": "WV",
+    "population": 139959,
+    "electricity_rate": 0.152,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "SD",
+    "population": 236454,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "CO",
+    "population": 236621,
+    "electricity_rate": 0.159,
+    "gas_price": 3.35,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Hills",
+    "state": "LA",
+    "population": 210509,
+    "electricity_rate": 0.135,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson burg",
+    "state": "ND",
+    "population": 232083,
+    "electricity_rate": 0.132,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Maple City",
+    "state": "AK",
+    "population": 147817,
+    "electricity_rate": 0.252,
+    "gas_price": 4.15,
+    "country": "US"
+  },
+  {
+    "city": "Pine City",
+    "state": "AR",
+    "population": 99923,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "KS",
+    "population": 144487,
+    "electricity_rate": 0.152,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Franklin ville",
+    "state": "CT",
+    "population": 246395,
+    "electricity_rate": 0.295,
+    "gas_price": 3.6,
+    "country": "US"
+  },
+  {
+    "city": "Jefferson ville",
+    "state": "AR",
+    "population": 54672,
+    "electricity_rate": 0.138,
+    "gas_price": 3.05,
+    "country": "US"
+  },
+  {
+    "city": "Maple ville",
+    "state": "MT",
+    "population": 248292,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "Pine ville",
+    "state": "NH",
+    "population": 111429,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Cedar Hills",
+    "state": "SD",
+    "population": 167704,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Franklin Springs",
+    "state": "KY",
+    "population": 163029,
+    "electricity_rate": 0.139,
+    "gas_price": 3.15,
+    "country": "US"
+  },
+  {
+    "city": "Washington City",
+    "state": "SD",
+    "population": 173554,
+    "electricity_rate": 0.142,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Pine town",
+    "state": "RI",
+    "population": 65820,
+    "electricity_rate": 0.275,
+    "gas_price": 3.5,
+    "country": "US"
+  },
+  {
+    "city": "Washington ville",
+    "state": "UT",
+    "population": 77625,
+    "electricity_rate": 0.129,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Pine burg",
+    "state": "ID",
+    "population": 191952,
+    "electricity_rate": 0.119,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Washington Hills",
+    "state": "VT",
+    "population": 150877,
+    "electricity_rate": 0.228,
+    "gas_price": 3.55,
+    "country": "US"
+  },
+  {
+    "city": "Grand ville",
+    "state": "NM",
+    "population": 172621,
+    "electricity_rate": 0.155,
+    "gas_price": 3.25,
+    "country": "US"
+  },
+  {
+    "city": "Clinton town",
+    "state": "MT",
+    "population": 106537,
+    "electricity_rate": 0.135,
+    "gas_price": 3.4,
+    "country": "US"
+  },
+  {
+    "city": "River Springs",
+    "state": "NH",
+    "population": 83927,
+    "electricity_rate": 0.245,
+    "gas_price": 3.45,
+    "country": "US"
+  },
+  {
+    "city": "Toronto",
+    "state": "ON",
+    "country": "CA",
+    "population": 2930000,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Mississauga",
+    "state": "ON",
+    "country": "CA",
+    "population": 717961,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Brampton",
+    "state": "ON",
+    "country": "CA",
+    "population": 656480,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Hamilton",
+    "state": "ON",
+    "country": "CA",
+    "population": 569353,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Markham",
+    "state": "ON",
+    "country": "CA",
+    "population": 338503,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Vaughan",
+    "state": "ON",
+    "country": "CA",
+    "population": 323103,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Richmond Hill",
+    "state": "ON",
+    "country": "CA",
+    "population": 202022,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Oakville",
+    "state": "ON",
+    "country": "CA",
+    "population": 213759,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Burlington",
+    "state": "ON",
+    "country": "CA",
+    "population": 186948,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Oshawa",
+    "state": "ON",
+    "country": "CA",
+    "population": 175383,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Montreal",
+    "state": "QC",
+    "country": "CA",
+    "population": 1762949,
+    "electricity_rate": 0.057,
+    "gas_price": 4.56
+  },
+  {
+    "city": "Laval",
+    "state": "QC",
+    "country": "CA",
+    "population": 438366,
+    "electricity_rate": 0.057,
+    "gas_price": 4.56
+  },
+  {
+    "city": "Longueuil",
+    "state": "QC",
+    "country": "CA",
+    "population": 254483,
+    "electricity_rate": 0.057,
+    "gas_price": 4.56
+  },
+  {
+    "city": "Quebec City",
+    "state": "QC",
+    "country": "CA",
+    "population": 549459,
+    "electricity_rate": 0.057,
+    "gas_price": 4.56
+  },
+  {
+    "city": "Vancouver",
+    "state": "BC",
+    "country": "CA",
+    "population": 662248,
+    "electricity_rate": 0.085,
+    "gas_price": 5.11
+  },
+  {
+    "city": "Surrey",
+    "state": "BC",
+    "country": "CA",
+    "population": 568322,
+    "electricity_rate": 0.085,
+    "gas_price": 5.11
+  },
+  {
+    "city": "Burnaby",
+    "state": "BC",
+    "country": "CA",
+    "population": 249125,
+    "electricity_rate": 0.085,
+    "gas_price": 5.11
+  },
+  {
+    "city": "Richmond",
+    "state": "BC",
+    "country": "CA",
+    "population": 209937,
+    "electricity_rate": 0.085,
+    "gas_price": 5.11
+  },
+  {
+    "city": "Calgary",
+    "state": "AB",
+    "country": "CA",
+    "population": 1306784,
+    "electricity_rate": 0.121,
+    "gas_price": 4.01
+  },
+  {
+    "city": "Edmonton",
+    "state": "AB",
+    "country": "CA",
+    "population": 1010899,
+    "electricity_rate": 0.121,
+    "gas_price": 4.01
+  },
+  {
+    "city": "Ottawa",
+    "state": "ON",
+    "country": "CA",
+    "population": 1017449,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Winnipeg",
+    "state": "MB",
+    "country": "CA",
+    "population": 749607,
+    "electricity_rate": 0.072,
+    "gas_price": 4.42
+  },
+  {
+    "city": "Kitchener",
+    "state": "ON",
+    "country": "CA",
+    "population": 256885,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "London",
+    "state": "ON",
+    "country": "CA",
+    "population": 422324,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Halifax",
+    "state": "NS",
+    "country": "CA",
+    "population": 439819,
+    "electricity_rate": 0.128,
+    "gas_price": 4.84
+  },
+  {
+    "city": "Victoria",
+    "state": "BC",
+    "country": "CA",
+    "population": 91867,
+    "electricity_rate": 0.085,
+    "gas_price": 5.11
+  },
+  {
+    "city": "Saskatoon",
+    "state": "SK",
+    "country": "CA",
+    "population": 273010,
+    "electricity_rate": 0.133,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Regina",
+    "state": "SK",
+    "country": "CA",
+    "population": 226404,
+    "electricity_rate": 0.133,
+    "gas_price": 4.28
+  },
+  {
+    "city": "Windsor",
+    "state": "ON",
+    "country": "CA",
+    "population": 229660,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  },
+  {
+    "city": "St. Catharines",
+    "state": "ON",
+    "country": "CA",
+    "population": 136803,
+    "electricity_rate": 0.113,
+    "gas_price": 4.28
+  }
+]

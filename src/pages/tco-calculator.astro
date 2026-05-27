@@ -1,0 +1,204 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import CalcStyles from '@components/CalcStyles.astro';
+import { canonical, webApplicationSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+const path = '/tco-calculator/';
+const title = 'EV Total Cost of Ownership Calculator';
+const description = '5-year total cost of ownership for any EV. Includes purchase price, depreciation, energy, insurance, maintenance, and the federal tax credit.';
+
+const faqs = [
+  {
+    question: 'What is total cost of ownership (TCO)?',
+    answer: 'TCO is the full cost of owning a vehicle over a period — typically 5 years — including purchase price minus resale value (depreciation), fuel/electricity, insurance, maintenance, and registration. It\'s a much more accurate comparison than just looking at sticker price, because it captures the actual cost per year and per mile.',
+  },
+  {
+    question: 'How does an EV TCO compare to a gas car?',
+    answer: 'For a typical $45,000 EV ($37,500 after federal tax credit) vs a $30,000 ICE, the EV has a higher acquisition cost but lower running costs. Over 5 years and 60,000 miles, the EV typically costs $42K total ($0.70/mi) while the ICE costs $46K total ($0.77/mi). The EV wins on TCO but only after the tax credit and only over 5+ years of ownership.',
+  },
+  {
+    question: 'Why is the ICE comparison $0.62/mile?',
+    answer: 'That\'s AAA\'s 2025 published cost-per-mile for the average new ICE vehicle, including depreciation, fuel, insurance, maintenance, fees, and finance charges. Compact cars run $0.45–0.55/mi; mid-size SUVs $0.70–0.85/mi; full-size pickups $0.90–1.10/mi. Use the cost-per-mile output to compare directly.',
+  },
+  {
+    question: 'Will the federal EV tax credit still exist when I buy?',
+    answer: 'As of 2026, the Inflation Reduction Act\'s $7,500 federal credit is still active for qualifying EVs (income, MSRP, and assembly requirements apply). It can be applied at the point of sale through participating dealers, effectively reducing the purchase price upfront. Verify current eligibility at fueleconomy.gov before purchasing — model and trim eligibility changes annually.',
+  },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  path={path}
+  schema={[
+    webApplicationSchema({ name: title, url: canonical(path), description }),
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Calculators', url: '/#calculators' },
+      { name: title, url: path },
+    ]),
+  ]}
+>
+  <CalcStyles />
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Calculator</p>
+      <h1>{title}</h1>
+      <p class="lede">
+        See the full 5-year cost of owning any EV — purchase, depreciation,
+        electricity, insurance, maintenance, and the federal tax credit —
+        compared to driving an average gas car the same distance.
+      </p>
+    </header>
+
+    <section class="calc">
+      <div class="calc-grid-2">
+        <div>
+          <label class="calc-label" for="price">Purchase price ($)</label>
+          <input class="calc-input" type="number" id="price" min="15000" max="200000" step="500" value="45000" />
+        </div>
+        <div>
+          <label class="calc-label" for="resale">Expected resale % at end</label>
+          <input class="calc-input" type="number" id="resale" min="10" max="90" step="1" value="45" />
+        </div>
+        <div>
+          <label class="calc-label" for="miles">Annual miles driven</label>
+          <input class="calc-input" type="number" id="miles" min="1000" max="50000" step="500" value="12000" />
+        </div>
+        <div>
+          <label class="calc-label" for="years">Years of ownership</label>
+          <input class="calc-input" type="number" id="years" min="1" max="15" value="5" />
+        </div>
+        <div>
+          <label class="calc-label" for="efficiency">EV efficiency (mi/kWh)</label>
+          <input class="calc-input" type="number" id="efficiency" min="1" max="6" step="0.1" value="3.5" />
+        </div>
+        <div>
+          <label class="calc-label" for="rate">Electricity rate ($/kWh)</label>
+          <input class="calc-input" type="number" id="rate" min="0.01" max="1" step="0.01" value="0.16" />
+        </div>
+        <div>
+          <label class="calc-label" for="insurance">Annual insurance ($)</label>
+          <input class="calc-input" type="number" id="insurance" min="500" max="6000" step="50" value="1800" />
+        </div>
+        <div>
+          <label class="calc-label" for="maintenance">Annual maintenance ($)</label>
+          <input class="calc-input" type="number" id="maintenance" min="0" max="3000" step="50" value="500" />
+        </div>
+        <div style="grid-column: span 2; display: flex; align-items: center; gap: 0.5rem;">
+          <input type="checkbox" id="taxcredit" checked style="width: 1.125rem; height: 1.125rem;" />
+          <label class="calc-label" for="taxcredit" style="margin: 0;">
+            Apply $7,500 federal EV tax credit
+          </label>
+        </div>
+      </div>
+
+      <div class="calc-result" aria-live="polite">
+        <div class="result-row">
+          <div>
+            <p class="result-caption">Total cost of ownership</p>
+            <p class="calc-result-headline" id="r-tco">$0</p>
+          </div>
+          <div class="result-meta">
+            <p><span>Cost per mile:</span> <strong id="r-permile">$0</strong></p>
+            <p><span>Depreciation:</span> <strong id="r-dep">$0</strong></p>
+            <p><span>Energy cost:</span> <strong id="r-energy">$0</strong></p>
+            <p><span>Insurance:</span> <strong id="r-ins">$0</strong></p>
+            <p><span>Maintenance:</span> <strong id="r-maint">$0</strong></p>
+            <p><span>vs avg gas car @ $0.62/mi:</span> <strong id="r-vs">—</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <AdSlot slotId="tco-after-result" />
+
+    <section class="prose">
+      <h2>How total cost of ownership is calculated</h2>
+      <p>
+        TCO sums every dollar you'll spend over the ownership period, minus
+        what you get back when you sell. The formula:
+      </p>
+      <p>
+        <code>depreciation = price − (price × resale%)</code><br>
+        <code>energy = (annual_miles × years / efficiency) × rate</code><br>
+        <code>insurance = annual_insurance × years</code><br>
+        <code>maintenance = annual_maintenance × years</code><br>
+        <code>TCO = depreciation + energy + insurance + maintenance − tax_credit</code>
+      </p>
+      <p>
+        Example: $45,000 EV, 45% resale after 5 years, 12,000 mi/yr, 3.5
+        mi/kWh, $0.16/kWh, $1,800 insurance, $500 maintenance, $7,500 tax
+        credit. Depreciation $24,750 + energy $2,742 + insurance $9,000 +
+        maintenance $2,500 − credit $7,500 = <strong>$31,492 TCO</strong>,
+        or <strong>$0.52/mile</strong> — vs $0.62/mi for an average gas car.
+      </p>
+
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const price = $('price');
+  const resale = $('resale');
+  const miles = $('miles');
+  const years = $('years');
+  const efficiency = $('efficiency');
+  const rate = $('rate');
+  const insurance = $('insurance');
+  const maintenance = $('maintenance');
+  const taxcredit = $('taxcredit');
+
+  const fmt = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const fmtMile = (n: number) =>
+    n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function recalc() {
+    const p = parseFloat(price.value) || 0;
+    const rs = (parseFloat(resale.value) || 0) / 100;
+    const m = parseFloat(miles.value) || 0;
+    const y = parseFloat(years.value) || 5;
+    const e = parseFloat(efficiency.value) || 3.5;
+    const r = parseFloat(rate.value) || 0.16;
+    const ins = parseFloat(insurance.value) || 0;
+    const maint = parseFloat(maintenance.value) || 0;
+    const credit = taxcredit.checked ? 7500 : 0;
+
+    const totalMiles = m * y;
+    const depreciation = p - (p * rs);
+    const energy = (totalMiles / e) * r;
+    const insuranceTotal = ins * y;
+    const maintTotal = maint * y;
+    const tco = depreciation + energy + insuranceTotal + maintTotal - credit;
+    const perMile = totalMiles > 0 ? tco / totalMiles : 0;
+    const iceCost = totalMiles * 0.62;
+    const vs = iceCost - tco;
+
+    document.getElementById('r-tco')!.textContent = fmt(tco);
+    document.getElementById('r-permile')!.textContent = fmtMile(perMile);
+    document.getElementById('r-dep')!.textContent = fmt(depreciation);
+    document.getElementById('r-energy')!.textContent = fmt(energy);
+    document.getElementById('r-ins')!.textContent = fmt(insuranceTotal);
+    document.getElementById('r-maint')!.textContent = fmt(maintTotal);
+    document.getElementById('r-vs')!.textContent =
+      vs >= 0 ? `Saves ${fmt(vs)}` : `Costs ${fmt(Math.abs(vs))} more`;
+  }
+
+  [price, resale, miles, years, efficiency, rate, insurance, maintenance, taxcredit].forEach((el) => {
+    el.addEventListener('input', recalc);
+    el.addEventListener('change', recalc);
+  });
+  recalc();
+</script>

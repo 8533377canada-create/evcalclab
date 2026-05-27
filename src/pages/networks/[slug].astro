@@ -1,0 +1,172 @@
+---
+import Base from '@layouts/Base.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { networks, formatMoney, formatNumber } from '@lib/data';
+import { canonical, articleSchema, faqSchema, breadcrumbSchema } from '@lib/seo';
+
+export async function getStaticPaths() {
+  return networks.map((n) => ({
+    params: { slug: n.slug },
+    props: { network: n },
+  }));
+}
+
+const { network } = Astro.props;
+const path = `/networks/${network.slug}/`;
+const title = `${network.name} — Cost, Coverage, and Pricing (2026)`;
+const description = `Complete pricing breakdown for ${network.name}: $${network.member_rate.toFixed(2)}/kWh member, $${network.non_member_rate.toFixed(2)}/kWh guest. ${formatNumber(network.station_count)} stations, peak ${network.peak_kw} kW.`;
+
+const others = networks.filter((n) => n.slug !== network.slug);
+const memberSavingsPer100mi = ((100 / 3.5) * (network.non_member_rate - network.member_rate));
+
+const faqs = [
+  {
+    question: `What does it cost to charge at ${network.name}?`,
+    answer: `${network.name} charges $${network.member_rate.toFixed(2)}/kWh for members and $${network.non_member_rate.toFixed(2)}/kWh for non-members. For a typical 60 kWh charging session (25→85% on a 75 kWh battery), that's ${formatMoney(60 * network.member_rate)} as a member or ${formatMoney(60 * network.non_member_rate)} as a guest.`,
+  },
+  {
+    question: `Is the ${network.name} membership worth it?`,
+    answer: `Membership saves about ${formatMoney(network.non_member_rate - network.member_rate)}/kWh — roughly ${formatMoney(memberSavingsPer100mi)} per 100 miles driven on the network. If you use DC fast charging for more than 1,000 miles/year, the membership typically pays for itself. Most networks have $0–10/month membership fees.`,
+  },
+  {
+    question: `What vehicles can charge at ${network.name}?`,
+    answer: `${network.name} supports: ${network.compatibility}. Check your vehicle's port type before traveling — most non-Tesla EVs in North America use CCS, while Tesla uses NACS (and most other manufacturers are transitioning to NACS through 2025–2026).`,
+  },
+  {
+    question: `How many ${network.name} stations are there in the US?`,
+    answer: `${network.name} operates approximately ${formatNumber(network.station_count)} charging stations across the United States as of 2026. Coverage varies by region — verify station locations near your route before departure using PlugShare or the network's own app.`,
+  },
+];
+
+const schemas = [
+  articleSchema({ title, description, url: canonical(path) }),
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Charging Networks', url: '/networks/' },
+    { name: network.name, url: path },
+  ]),
+];
+---
+
+<Base title={title} description={description} path={path} schema={schemas}>
+  <article class="page">
+    <header class="page-head">
+      <p class="kicker">Charging Network</p>
+      <h1>{network.name}</h1>
+      <p class="lede">
+        {network.pricing_model}. {network.compatibility}.
+        {' '}{formatNumber(network.station_count)} US stations with peak charging speeds up to {network.peak_kw} kW.
+      </p>
+    </header>
+
+    <section class="rate-cards">
+      <div class="rate-card">
+        <p class="rc-label">Member rate</p>
+        <p class="rc-value">${network.member_rate.toFixed(2)}<span>/kWh</span></p>
+      </div>
+      <div class="rate-card">
+        <p class="rc-label">Non-member rate</p>
+        <p class="rc-value">${network.non_member_rate.toFixed(2)}<span>/kWh</span></p>
+      </div>
+      <div class="rate-card">
+        <p class="rc-label">Peak power</p>
+        <p class="rc-value">{network.peak_kw}<span> kW</span></p>
+      </div>
+      <div class="rate-card">
+        <p class="rc-label">US stations</p>
+        <p class="rc-value">{formatNumber(network.station_count)}</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Cost comparison: charging 60 kWh on each network</h2>
+      <p>A 60 kWh charging session (typical 25→85% top-up on a 75 kWh battery):</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Network</th><th>Member rate</th><th>60 kWh as member</th><th>60 kWh as guest</th></tr>
+          </thead>
+          <tbody>
+            <tr class="self">
+              <td><strong>{network.name}</strong></td>
+              <td>${network.member_rate.toFixed(2)}/kWh</td>
+              <td>{formatMoney(60 * network.member_rate)}</td>
+              <td>{formatMoney(60 * network.non_member_rate)}</td>
+            </tr>
+            {others.map((n) => (
+              <tr>
+                <td><a href={`/networks/${n.slug}/`}>{n.name}</a></td>
+                <td>${n.member_rate.toFixed(2)}/kWh</td>
+                <td>{formatMoney(60 * n.member_rate)}</td>
+                <td>{formatMoney(60 * n.non_member_rate)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <AdSlot slotId="network-detail-mid" />
+
+    <section class="block">
+      <h2>How to estimate your charging cost</h2>
+      <p>
+        On any network, multiply the kWh you'll add by the per-kWh rate.
+        Most road-trip charging sessions deliver 40–70 kWh (10–20 minutes
+        on fast chargers). Round-trip a typical 200-mile detour and you'll
+        likely spend {formatMoney(60 * network.member_rate)} to
+        {' '}{formatMoney(60 * network.non_member_rate)} on {network.name},
+        depending on your membership status.
+      </p>
+      <p class="cta-link">
+        <a href="/charging-cost-calculator/">Calculate exact session cost →</a>
+        {' '} · {' '}
+        <a href="/road-trip-cost-calculator/">Plan a full road trip →</a>
+      </p>
+    </section>
+
+    <section class="block prose">
+      <h2>Frequently asked questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .page { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .page-head { margin-bottom: 2rem; }
+  .kicker { color: var(--color-brand); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.5rem; }
+  .page-head h1 { font-size: 2.125rem; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.1; }
+  .lede { color: var(--color-ink-soft); margin: 0; font-size: 1.05rem; }
+
+  .rate-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; margin-bottom: 2rem; }
+  .rate-card { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 1rem; }
+  .rc-label { margin: 0; font-size: 0.75rem; color: var(--color-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rc-value { margin: 0.25rem 0 0; font-size: 1.625rem; font-weight: 700; color: var(--color-brand); letter-spacing: -0.02em; line-height: 1; }
+  .rc-value span { font-size: 0.825rem; color: var(--color-muted); font-weight: 500; margin-left: 0.125rem; }
+
+  .block { margin: 2.5rem 0; }
+  .block h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.75rem; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+  th, td { padding: 0.625rem 0.75rem; text-align: left; border-bottom: 1px solid var(--color-line); }
+  th { background: var(--color-paper-soft); font-weight: 600; font-size: 0.825rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-muted); }
+  tr.self { background: rgba(27, 78, 255, 0.05); }
+
+  .cta-link { font-size: 0.925rem; }
+
+  .prose details { background: var(--color-paper-soft); border: 1px solid var(--color-line); border-radius: 0.5rem; padding: 0.875rem 1rem; margin-bottom: 0.5rem; }
+  .prose details summary { font-weight: 600; cursor: pointer; }
+  .prose details p { margin: 0.625rem 0 0; color: var(--color-ink-soft); }
+
+  @media (max-width: 768px) {
+    .rate-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
