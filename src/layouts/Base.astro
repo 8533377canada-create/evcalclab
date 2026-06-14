@@ -51,9 +51,9 @@ const GA4_ID = 'G-XXXXXXXXXX';
     <meta name="theme-color" content="#1B4EFF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <meta name="google-site-verification" content="rtLLPcy8axHM5OyHBS1bxL611SKCTFm5fpMyrvzLHB8" />
+    <meta name="google-adsense-account" content="ca-pub-7610045665391583" />
 
-<meta name="google-site-verification" content="rtLLPcy8axHM5OyHBS1bxL611SKCTFm5fpMyrvzLHB8" />
-<meta name="google-adsense-account" content="ca-pub-7610045665391583" />
     {schemas.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
     ))}
@@ -70,19 +70,7 @@ const GA4_ID = 'G-XXXXXXXXXX';
     </script>
 
     {!noAds && (
-      <script is:inline define:vars={{ ADSENSE_PUB }}>
-        window.addEventListener('load', function () {
-          setTimeout(function () {
-            const s = document.createElement('script');
-            s.async = true;
-            s.crossOrigin = 'anonymous';
-            s.src =
-              'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
-              ADSENSE_PUB;
-            document.head.appendChild(s);
-          }, 1500);
-        });
-      </script>
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_PUB}`} crossorigin="anonymous"></script>
     )}
 
     {GA4_ID !== 'G-XXXXXXXXXX' && (
